@@ -161,11 +161,11 @@ export function ProductArt({ shape, hue, className }) {
       </svg>
     </div>`
 }
-export function ProductCard({ p }) {
+export function ProductCard({ p, fillImage = false }) {
   return html`<article class="group overflow-hidden rounded-3xl border border-ink/8 bg-white transition hover:-translate-y-1 hover:shadow-[0_24px_40px_-24px_rgba(17,17,17,.35)]">
       ${
         p.image
-          ? html`<div class="aspect-[4/3] overflow-hidden bg-mist"><img${attr("src", p.image)}${attr("alt", p.imageAlt ?? p.name)} width="1024" height="1024" loading="lazy" decoding="async" class="h-full w-full object-contain"></div>`
+          ? html`<div${attr("class", cx("aspect-[4/3] overflow-hidden bg-mist", fillImage && "relative"))}><img${attr("src", p.image)}${attr("alt", p.imageAlt ?? p.name)} width="1024" height="1024" loading="lazy" decoding="async"${attr("class", cx("h-full w-full", fillImage ? "absolute inset-0" : "object-contain"))}${attr("style", fillImage ? { objectFit: "cover" } : null)}></div>`
           : ProductArt({
               shape: p.shape,
               hue: p.hue,

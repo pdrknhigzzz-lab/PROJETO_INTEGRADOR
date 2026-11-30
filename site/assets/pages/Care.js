@@ -12,6 +12,13 @@ import {
 } from "../components/ui.js"
 import { PRODUCTS, TEXTURES } from "../lib/data.js"
 import { go, appState } from "../lib/store.js"
+const PRODUCT_IMAGES = {
+  1: new URL("../images/shampoo.webp", import.meta.url).href,
+  3: new URL("../images/leave-in.webp", import.meta.url).href,
+  4: new URL("../images/oleo-brilho-seda.webp", import.meta.url).href,
+  5: new URL("../images/condicionador.webp", import.meta.url).href,
+  6: new URL("../images/protetor-termico.webp", import.meta.url).href,
+}
 const ROUTINE = [
   {
     d: "Seg",
@@ -106,7 +113,7 @@ export default function Care() {
           ${Tabs({ variant: "pill", value: f, onChange: setF, items: cats.map((c) => ({ id: c, label: c })) })}
         </div>
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          ${list.map((p) => ProductCard({ p: p }))}
+          ${list.map((p) => ProductCard({ p: { ...p, image: PRODUCT_IMAGES[p.id] ?? p.image }, fillImage: true }))}
         </div>
 
         <div class="mt-24">
