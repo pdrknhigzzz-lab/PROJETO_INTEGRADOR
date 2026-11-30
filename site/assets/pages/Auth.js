@@ -10,6 +10,7 @@ import {
 import { Head3D } from "../components/Head3D.js"
 import { Button, Field, Logo } from "../components/ui.js"
 import { go, appState, pageValue, pageSetter } from "../lib/store.js"
+const loginImage = new URL("../images/pag-entrar.png", import.meta.url).href
 const H = {
   cut: "longo",
   length: 3,
@@ -127,9 +128,14 @@ export default function Auth({ mode }) {
       </div>
 
       <div class="relative hidden overflow-hidden bg-ink lg:block">
-        <div class="absolute inset-0 grain-grid opacity-70"></div>
-        <div class="absolute left-1/2 top-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/35 blur-[120px]"></div>
-        ${Head3D({ hair: H, yaw: -20, autoRotate: true, className: "absolute inset-x-0 top-8 bottom-40" })}
+        ${
+          mode === "entrar"
+            ? html`<img${attr("src", loginImage)} alt="Mulher com cabelo cacheado e homem com corte curto em um salão com iluminação roxa" width="1122" height="1402" decoding="async" class="absolute inset-0 h-full w-full"${attr("style", { objectFit: "cover" })}>
+              <div class="absolute inset-0"${attr("style", { background: "linear-gradient(to top, rgba(17, 17, 17, 0.95), rgba(17, 17, 17, 0.5) 25%, transparent 55%)" })}></div>`
+            : html`<div class="absolute inset-0 grain-grid opacity-70"></div>
+              <div class="absolute left-1/2 top-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/35 blur-[120px]"></div>
+              ${Head3D({ hair: H, yaw: -20, autoRotate: true, className: "absolute inset-x-0 top-8 bottom-40" })}`
+        }
         <div class="absolute inset-x-12 bottom-12 text-white">
           <p class="font-display text-3xl font-semibold leading-tight tracking-tight">Teste antes de transformar.</p>
           <ul class="mt-5 space-y-2 text-sm text-white/65">
