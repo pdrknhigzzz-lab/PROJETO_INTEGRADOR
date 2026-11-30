@@ -163,6 +163,11 @@ export const PRODUCTS = [
   {
     id: 2,
     name: "Máscara Hidratação Profunda",
+    image: new URL(
+      "../images/mascara-hidratacao-profunda.webp",
+      import.meta.url,
+    ).href,
+    imageAlt: "Pote da Máscara Hidratação Profunda Hairstyle de 250 g",
     cat: "Tratamento",
     desc: "Reposição de água e maciez para fios ondulados.",
     use: "1x por semana, 10 min",
