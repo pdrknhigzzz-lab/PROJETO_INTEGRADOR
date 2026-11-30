@@ -1,7 +1,7 @@
 import { html, attr } from "../lib/dom.js"
-import { HeadThumb } from "../components/Head3D.js"
 import { Button, Eyebrow } from "../components/ui.js"
 import { go } from "../lib/store.js"
+const aboutImage = new URL("../images/pag-sobre.webp", import.meta.url).href
 export default function About() {
   return html`<div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
       ${Eyebrow({ children: html`Sobre a Hairstyle` })}
@@ -14,8 +14,8 @@ export default function About() {
           </div>
           <div class="mt-8 flex gap-3">${Button({ onClick: () => go("simulador"), children: html`Começar simulação` })}${Button({ variant: "outline", onClick: () => go("contato"), children: html`Fale conosco` })}</div>
         </div>
-        <div class="rounded-[2rem] bg-ink p-6">
-          ${HeadThumb({ hair: { cut: "repicado", length: 3, color: "#8a4dff", texture: "ondulado", style: "natural", face: "oval" }, yaw: -20, className: "mx-auto aspect-[5/6] w-full max-w-sm object-contain" })}
+        <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-ink">
+          <img${attr("src", aboutImage)} alt="Grupo de pessoas com diferentes cortes e texturas de cabelo em um salão" width="1200" height="896" decoding="async" class="absolute inset-0 h-full w-full"${attr("style", { objectFit: "cover" })}>
         </div>
       </div>
       <div class="mt-20 grid gap-4 md:grid-cols-3">

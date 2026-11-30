@@ -9,17 +9,13 @@ import {
   Share2,
   Users,
 } from "../lib/icons.js"
-import { HeadThumb } from "../components/Head3D.js"
 import { Badge, Button, Eyebrow } from "../components/ui.js"
 import { go } from "../lib/store.js"
-const A = {
-  cut: "longo",
-  length: 4,
-  color: "#d9b36c",
-  texture: "ondulado",
-  style: "natural",
-  face: "oval",
-}
+const STAGE_IMAGES = [
+  new URL("../images/pag-para-profissionais-card1.webp", import.meta.url).href,
+  new URL("../images/pag-para-profissionais-card2.webp", import.meta.url).href,
+  new URL("../images/pag-para-profissionais-card3.webp", import.meta.url).href,
+]
 const FEATS = [
   [
     BadgeCheck,
@@ -69,11 +65,9 @@ export default function Pro() {
             n: "01",
             t: "Cliente imagina",
             d: "Traz uma refer\u00EAncia e uma ideia do resultado.",
-            children: html`
-            <div class="grid h-full place-items-center rounded-2xl bg-mist p-6 text-center text-sm text-ink/55">
-              <div class="w-full max-w-[180px] rounded-xl border border-dashed border-ink/25 p-4">“Quero algo assim, mas mais leve...”</div>
-            </div>
-          `,
+            image: STAGE_IMAGES[0],
+            imageAlt:
+              "Profissional e cliente analisando uma referência de cabelo no salão",
           })}
           ${Arrow({})}
           ${Stage({
@@ -81,20 +75,18 @@ export default function Pro() {
             t: "Hairstyle visualiza",
             d: "Modelo 3D com as caracter\u00EDsticas reais do cliente.",
             hl: true,
-            children: html`
-            <div class="rounded-2xl bg-gradient-to-b from-lilac-soft to-white">${HeadThumb({ hair: A, className: "mx-auto aspect-[5/6] h-56 object-contain" })}</div>
-          `,
+            image: STAGE_IMAGES[1],
+            imageAlt:
+              "Pessoa usando o simulador de estilos Hairstyle no computador",
           })}
           ${Arrow({})}
           ${Stage({
             n: "03",
             t: "Profissional executa",
             d: "Com o visual aprovado e salvo na ficha.",
-            children: html`
-            <div class="grid h-full place-items-center rounded-2xl bg-ink p-6 text-white">
-              <div class="text-center">${Scissors({ className: "mx-auto text-lilac", size: 40, strokeWidth: 1.3 })}<div class="mt-3 font-mono text-xs uppercase tracking-wider text-white/60">Visual aprovado</div></div>
-            </div>
-          `,
+            image: STAGE_IMAGES[2],
+            imageAlt:
+              "Cabeleireira executando o corte escolhido com a cliente no salão",
           })}
         </div>
       </section>
@@ -121,10 +113,11 @@ const Stage = ({
   n,
   t,
   d,
-  children,
+  image,
+  imageAlt,
   hl,
 }) => html`<div${attr("class", `flex flex-col rounded-3xl border p-4 ${hl ? "border-violet/40 shadow-[0_24px_50px_-28px_rgba(108,59,255,.6)]" : "border-ink/10"}`)}>
-    <div class="min-h-[14rem] flex-1">${children}</div>
+    <div class="relative aspect-[4/3] min-h-[14rem] flex-1 overflow-hidden rounded-2xl"><img${attr("src", image)}${attr("alt", imageAlt)} width="1200" height="896" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full"${attr("style", { objectFit: "cover" })}></div>
     <div class="px-2 pb-2 pt-5"><div class="font-mono text-xs text-violet">${n}</div><h3 class="font-display text-xl font-semibold tracking-tight">${t}</h3><p class="text-sm text-ink/55">${d}</p></div>
   </div>`
 const Arrow = () =>
