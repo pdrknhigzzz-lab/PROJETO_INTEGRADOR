@@ -163,7 +163,15 @@ export function ProductArt({ shape, hue, className }) {
 }
 export function ProductCard({ p }) {
   return html`<article class="group overflow-hidden rounded-3xl border border-ink/8 bg-white transition hover:-translate-y-1 hover:shadow-[0_24px_40px_-24px_rgba(17,17,17,.35)]">
-      ${ProductArt({ shape: p.shape, hue: p.hue, className: "aspect-[4/3]" })}
+      ${
+        p.image
+          ? html`<div class="aspect-[4/3] overflow-hidden bg-mist"><img${attr("src", p.image)}${attr("alt", p.imageAlt ?? p.name)} width="1024" height="1024" loading="lazy" decoding="async" class="h-full w-full object-contain"></div>`
+          : ProductArt({
+              shape: p.shape,
+              hue: p.hue,
+              className: "aspect-[4/3]",
+            })
+      }
       <div class="p-5">
         ${Badge({ tone: "soft", children: html`${p.cat}` })}
         <h4 class="mt-3 font-display text-lg font-semibold tracking-tight">${p.name}</h4>
