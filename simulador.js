@@ -1,36 +1,55 @@
+// Nos esboços, cada linha representa um corte e cada coluna uma textura.
 const cortes = [
-    { nome: 'Degradê', comprimento: 'Médio', foto: 'fpi/medio.arr.png' },
-    { nome: 'Curto', comprimento: 'Curto', foto: 'fpi/curto.m.h.png' },
-    { nome: 'Camadas', comprimento: 'Médio', foto: 'fpi/medio.degrade.png' },
-    { nome: 'Longo', comprimento: 'Longo', foto: 'fpi/longo.m.h.png' }
+    { nome: 'Degradê', comprimento: 'Médio' },
+    { nome: 'Curto', comprimento: 'Curto' },
+    { nome: 'Camadas', comprimento: 'Médio' },
+    { nome: 'Longo', comprimento: 'Longo' }
 ];
-const cores = { Preto: '#272324', Castanho: '#764830', Loiro: '#d4ad70', Ruivo: '#ad4b30' };
 const opcoes = {
     corte: cortes.map(corte => corte.nome),
     comprimento: ['Curto', 'Médio', 'Longo'],
-    cor: Object.keys(cores),
+    cor: ['Preto', 'Castanho', 'Loiro', 'Ruivo'],
     textura: ['Liso', 'Ondulado', 'Cacheado', 'Crespo']
 };
 
 const abas = document.querySelectorAll('.abas button');
 const lista = document.querySelector('#opcoes');
-const foto = document.querySelector('#imagemModelo');
-const preferencias = { cor: '', textura: '' };
+const imagem = document.querySelector('#imagemModelo');
+const legenda = document.querySelector('#modelo');
 let categoria = 'corte';
-let corteAtual = cortes[0];
+let visual = { corte: cortes[0], cor: 'Preto', textura: 'Liso' };
 
-function corteDaOpcao(valor) {
-    if (categoria === 'corte') return cortes.find(corte => corte.nome === valor);
-    if (categoria === 'comprimento') {
-        if (corteAtual.comprimento === valor) return corteAtual;
-        return cortes.find(corte => corte.comprimento === valor);
+function visualDaOpcao(valor) {
+    if (categoria === 'corte') {
+        return { ...visual, corte: cortes.find(corte => corte.nome === valor) };
     }
+    if (categoria === 'comprimento') {
+        const corte = visual.corte.comprimento === valor
+            ? visual.corte
+            : cortes.find(item => item.comprimento === valor);
+        return { ...visual, corte };
+    }
+    return { ...visual, [categoria]: valor };
 }
 
-function marcarSelecao() {
-    const selecionado = { corte: corteAtual.nome, comprimento: corteAtual.comprimento, ...preferencias };
+function mostrarEsboco(elemento, escolha) {
+    const linha = cortes.indexOf(escolha.corte);
+    const coluna = opcoes.textura.indexOf(escolha.textura);
+    elemento.style.backgroundImage = 'url("img/simulador/' + escolha.cor.toLowerCase() + '.webp")';
+    elemento.style.backgroundPosition = (coluna * 100 / 3) + '% ' + (linha * 100 / 3) + '%';
+}
+
+function atualizarSelecao() {
+    const { corte, cor, textura } = visual;
+    const valores = { corte: corte.nome, comprimento: corte.comprimento, cor, textura };
+    mostrarEsboco(imagem, visual);
+    imagem.setAttribute('aria-label', 'Esboço com corte ' + corte.nome + ', comprimento ' +
+        corte.comprimento + ', cor ' + cor + ' e textura ' + textura);
+    legenda.textContent = Object.values(valores).join(' · ');
+
     for (const botao of lista.children) {
-        botao.setAttribute('aria-pressed', String(botao.value === selecionado[categoria]));
+        mostrarEsboco(botao.querySelector('.esboco'), visualDaOpcao(botao.value));
+        botao.setAttribute('aria-pressed', String(botao.value === valores[categoria]));
     }
 }
 
@@ -42,22 +61,13 @@ function exibirOpcoes() {
         botao.type = 'button';
         botao.className = 'corte';
         botao.value = valor;
-        const referencia = corteDaOpcao(valor);
-        if (referencia) {
-            const img = document.createElement('img');
-            img.src = referencia.foto;
-            img.alt = '';
-            botao.append(img);
-        } else if (categoria === 'cor') {
-            const amostra = document.createElement('span');
-            amostra.className = 'amostra';
-            amostra.style.backgroundColor = cores[valor];
-            botao.append(amostra);
-        }
-        botao.append(document.createTextNode(valor));
+        const esboco = document.createElement('span');
+        esboco.className = 'esboco';
+        esboco.setAttribute('aria-hidden', 'true');
+        botao.append(esboco, valor);
         lista.append(botao);
     }
-    marcarSelecao();
+    atualizarSelecao();
 }
 
 abas.forEach(aba => aba.addEventListener('click', () => {
@@ -69,20 +79,8 @@ abas.forEach(aba => aba.addEventListener('click', () => {
 lista.addEventListener('click', evento => {
     const botao = evento.target.closest('button');
     if (!botao) return;
-    const referencia = corteDaOpcao(botao.value);
-    if (referencia) {
-        corteAtual = referencia;
-        foto.src = referencia.foto;
-        foto.alt = 'Corte ' + referencia.nome;
-        document.querySelector('#modelo').textContent = referencia.nome + ' · ' + referencia.comprimento;
-    } else {
-        preferencias[categoria] = botao.value;
-        const resumo = [];
-        if (preferencias.cor) resumo.push('Cor: ' + preferencias.cor);
-        if (preferencias.textura) resumo.push('Textura: ' + preferencias.textura);
-        document.querySelector('#preferencias').textContent = resumo.join(' · ');
-    }
-    marcarSelecao();
+    visual = visualDaOpcao(botao.value);
+    atualizarSelecao();
 });
 
 exibirOpcoes();
