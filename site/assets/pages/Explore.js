@@ -5,6 +5,10 @@ import { HeadThumb } from "../components/Head3D.js"
 import { Button, CutCard, PageHead, Tabs, cx } from "../components/ui.js"
 import { COLORS, CUTS, LENGTHS, STYLES, TEXTURES } from "../lib/data.js"
 import { go, appState } from "../lib/store.js"
+const shortCutImage = new URL(
+  "../images/pag-estilos-corte-curto.webp",
+  import.meta.url,
+).href
 const CATS = [
   {
     id: "cortes",
@@ -100,7 +104,7 @@ export default function Explore() {
         <div id="catalogo" class="scroll-mt-24 py-16">
           ${Tabs({ variant: "pill", value: cat ?? "cortes", onChange: (v) => setCat(v), items: CATS.map((c) => ({ id: c.id, label: c.label })), className: "w-fit max-w-full" })}
           <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            ${(cat ?? "cortes") === "cortes" && CUTS.map((c) => CutCard({ hair: { ...base, cut: c.id, length: c.length }, title: c.name, desc: c.desc, onClick: () => pick({ cut: c.id, length: c.length }) }))}
+            ${(cat ?? "cortes") === "cortes" && CUTS.map((c) => CutCard({ hair: { ...base, cut: c.id, length: c.length }, title: c.name, desc: c.desc, image: c.id === "curto" ? shortCutImage : undefined, imageAlt: "Corte curto com degradê visto de frente, de lado e de trás", onClick: () => pick({ cut: c.id, length: c.length }) }))}
             ${cat === "cores" && COLORS.map((c) => CutCard({ hair: { ...base, color: c.hex }, title: c.name, desc: c.group, onClick: () => pick({ color: c.hex }) }))}
             ${cat === "comprimentos" && LENGTHS.map((l, i) => CutCard({ hair: { ...base, length: i }, title: l, onClick: () => pick({ length: i }) }))}
             ${cat === "texturas" && TEXTURES.map((t) => CutCard({ hair: { ...base, texture: t.id }, title: t.name, desc: t.desc, onClick: () => pick({ texture: t.id }) }))}

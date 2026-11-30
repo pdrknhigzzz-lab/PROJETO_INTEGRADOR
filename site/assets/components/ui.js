@@ -116,10 +116,28 @@ export function Tabs({
 export function Card({ children, className, dark }) {
   return html`<div${attr("class", cx("rounded-3xl border p-6", dark ? "border-white/10 bg-graphite text-white" : "border-ink/8 bg-white", className))}>${children}</div>`
 }
-export function CutCard({ hair, title, desc, selected, onClick, yaw }) {
+export function CutCard({
+  hair,
+  title,
+  desc,
+  selected,
+  onClick,
+  yaw,
+  image,
+  imageAlt,
+}) {
   return html`<button${attr("onClick", onClick)}${attr("aria-pressed", selected)}${attr("class", cx("group relative overflow-hidden rounded-2xl border text-left transition", selected ? "border-violet ring-4 ring-violet/15" : "border-ink/10 hover:border-ink/30"))}>
       <div class="aspect-[5/6] bg-gradient-to-b from-lilac-soft/70 to-mist">
-        ${HeadThumb({ hair: hair, yaw: yaw, className: "h-full w-full object-contain transition group-hover:scale-105" })}
+        ${
+          image
+            ? html`<img${attr("src", image)}${attr("alt", imageAlt ?? title)} width="1254" height="1254" loading="lazy" decoding="async" class="h-full w-full object-contain transition group-hover:scale-105">`
+            : HeadThumb({
+                hair: hair,
+                yaw: yaw,
+                className:
+                  "h-full w-full object-contain transition group-hover:scale-105",
+              })
+        }
       </div>
       <div class="flex items-center justify-between px-3 py-2.5">
         <div>
