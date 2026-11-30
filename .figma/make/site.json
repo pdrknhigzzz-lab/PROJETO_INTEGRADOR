@@ -1,0 +1,10 @@
+{
+  "description": "A aplicação oferece a mesma experiência do projeto original, atendendo usuários que precisam de suas funcionalidades em uma versão feita com HTML, CSS, JavaScript e PHP.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
