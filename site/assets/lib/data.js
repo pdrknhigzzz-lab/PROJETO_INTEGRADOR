@@ -86,10 +86,34 @@ export const COLORS = [
   { name: "Ruivo", hex: "#a8431f", group: "Naturais" },
 ]
 export const TEXTURES = [
-  { id: "liso", name: "Liso", desc: "Tipo 1" },
-  { id: "ondulado", name: "Ondulado", desc: "Tipo 2" },
-  { id: "cacheado", name: "Cacheado", desc: "Tipo 3" },
-  { id: "crespo", name: "Crespo", desc: "Tipo 4" },
+  {
+    id: "liso",
+    name: "Liso",
+    desc: "Tipo 1",
+    photo: new URL("../../../imagem/Liso grande.png", import.meta.url).href,
+    alt: "Cabelo liso longo",
+  },
+  {
+    id: "ondulado",
+    name: "Ondulado",
+    desc: "Tipo 2",
+    photo: new URL("../../../imagem/Ondulado gemini.jpg", import.meta.url).href,
+    alt: "Cabelo ondulado",
+  },
+  {
+    id: "cacheado",
+    name: "Cacheado",
+    desc: "Tipo 3",
+    photo: new URL("../../../imagem/Cacheada gemini.jpg", import.meta.url).href,
+    alt: "Cabelo cacheado",
+  },
+  {
+    id: "crespo",
+    name: "Crespo",
+    desc: "Tipo 4",
+    photo: new URL("../../../imagem/Crespo.png", import.meta.url).href,
+    alt: "Cabelo crespo",
+  },
 ]
 export const STYLES = [
   { id: "natural", name: "Solto", desc: "Natural" },
