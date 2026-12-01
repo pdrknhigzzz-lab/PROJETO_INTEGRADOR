@@ -58,7 +58,13 @@ export const LENGTH_PHOTOS = [
   CUTS.find((c) => c.id === "longo"),
 ]
 export const COLORS = [
-  { name: "Preto", hex: "#1a1416", group: "Naturais" },
+  {
+    photo: new URL("../../../imagem/tom-preto.webp", import.meta.url).href,
+    alt: "Cabelo preto em camadas",
+    name: "Preto",
+    hex: "#1a1416",
+    group: "Naturais",
+  },
   {
     photo: new URL("../images/simulator/tom-castanho.webp", import.meta.url)
       .href,
@@ -82,8 +88,20 @@ export const COLORS = [
     hex: "#d9b36c",
     group: "Naturais",
   },
-  { name: "Platinado", hex: "#e7e0d2", group: "Naturais" },
-  { name: "Ruivo", hex: "#a8431f", group: "Naturais" },
+  {
+    photo: new URL("../../../imagem/tom-platinado.webp", import.meta.url).href,
+    alt: "Cabelo loiro platinado em camadas",
+    name: "Platinado",
+    hex: "#e7e0d2",
+    group: "Naturais",
+  },
+  {
+    photo: new URL("../../../imagem/tom-ruivo.webp", import.meta.url).href,
+    alt: "Cabelo ruivo acobreado em camadas",
+    name: "Ruivo",
+    hex: "#a8431f",
+    group: "Naturais",
+  },
 ]
 export const TEXTURES = [
   {
