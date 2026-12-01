@@ -13,18 +13,17 @@ export default function About() {
             <p>Muita gente procura referências na internet, tenta reproduzir o visual e se frustra com o resultado. A Hairstyle nasceu para resolver isso.</p>
             <p>Aqui você escolhe uma foto de referência, experimenta combinações em um esboço 2D e leva os dois visuais favoritos para a conversa com o profissional.</p>
           </div>
-          <div class="mt-8 flex flex-wrap gap-3">${Button({ onClick: () => go("simulador"), children: html`Começar simulação` })}${Button({ variant: "outline", onClick: () => go("contato"), children: html`Fale conosco` })}</div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            ${Button({ onClick: () => go("simulador"), children: html`Começar simulação` })}
+            ${Button({ onClick: () => go("estilos"), children: html`Explorar estilos` })}
+            ${Button({ variant: "outline", onClick: () => go("contato"), children: html`Fale conosco` })}
+          </div>
         </div>
-        <div class="mt-8 flex flex-wrap gap-3">
-          ${Button({ onClick: () => go("estilos"), children: html`Explorar estilos` })}
-          ${Button({ variant: "outline", onClick: () => go("contato"), children: html`Fale conosco` })}
+        <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-ink">
+          <img${attr("src", aboutImage)} alt="Pessoas com diferentes estilos de cabelo" width="1200" height="896" decoding="async" class="absolute inset-0 h-full w-full" ${attr("style", { objectFit: "cover" })}>
         </div>
       </div>
-      <div class="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-ink">
-        <img${attr("src", aboutImage)} alt="Pessoas com diferentes estilos de cabelo" width="1200" height="896" decoding="async" class="absolute inset-0 h-full w-full" ${attr("style", { objectFit: "cover" })}>
-      </div>
-    </div>
-    <div class="mt-20 grid gap-4 md:grid-cols-3">
+      <div class="mt-20 grid gap-4 md:grid-cols-3">
       ${[
         ["Informar", "Conteúdos acessíveis para conhecer melhor as possibilidades de cuidado capilar."],
         ["Inspirar", "Referências de cortes, cores, texturas e penteados para ampliar suas ideias."],
