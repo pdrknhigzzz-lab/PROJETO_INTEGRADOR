@@ -37,11 +37,11 @@ const FEATS = [
     "Usar referências visuais",
     "Analise referências e alinhe as expectativas com o cliente.",
   ],
-  [Save, "Salvar resultados", "Guarde o visual aprovado na ficha do cliente."],
+  [Save, "Registrar orientações", "Organize as referências e recomendações discutidas no atendimento."],
   [
     Share2,
     "Compartilhar o visual",
-    "Envie o resultado escolhido para o cliente.",
+    "Compartilhe referências e orientações com o cliente.",
   ],
 ]
 export default function Pro() {
@@ -72,12 +72,12 @@ export default function Pro() {
           ${Arrow({})}
           ${Stage({
             n: "02",
-            t: "Hairstyle visualiza",
-            d: "Modelo 3D com as caracter\u00EDsticas reais do cliente.",
+            t: "Hairstyle orienta",
+            d: "Referências visuais e informações para apoiar a conversa com o cliente.",
             hl: true,
             image: STAGE_IMAGES[1],
             imageAlt:
-              "Pessoa usando o simulador de estilos Hairstyle no computador",
+              "Cliente e profissional consultando referências de cabelo",
           })}
           ${Arrow({})}
           ${Stage({
