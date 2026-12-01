@@ -116,10 +116,34 @@ export const TEXTURES = [
   },
 ]
 export const STYLES = [
-  { id: "natural", name: "Solto", desc: "Natural" },
-  { id: "franja", name: "Franja", desc: "Com franja" },
-  { id: "coque", name: "Coque", desc: "Preso no alto" },
-  { id: "rabo", name: "Rabo", desc: "Rabo baixo" },
+  {
+    id: "natural",
+    name: "Solto",
+    desc: "Natural",
+    photo: new URL("../../../imagem/solto.png", import.meta.url).href,
+    alt: "Cabelo longo solto",
+  },
+  {
+    id: "franja",
+    name: "Franja",
+    desc: "Com franja",
+    photo: new URL("../../../imagem/franja.png", import.meta.url).href,
+    alt: "Cabelo com franja",
+  },
+  {
+    id: "coque",
+    name: "Coque",
+    desc: "Preso no alto",
+    photo: new URL("../../../imagem/coque.png", import.meta.url).href,
+    alt: "Cabelo preso em coque",
+  },
+  {
+    id: "rabo",
+    name: "Rabo",
+    desc: "Rabo de cavalo",
+    photo: new URL("../../../imagem/rabo%20de%20cavalo.png", import.meta.url).href,
+    alt: "Cabelo preso em rabo de cavalo",
+  },
 ]
 export const FACES = [
   {
