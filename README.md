@@ -101,3 +101,11 @@ Para a prévia do front-end: `npm install` e `npm run dev`. Para a API durante o
 As imagens prontas para publicação em `site/assets/images/` são arquivos reais. A pasta `imagem/` guarda originais que podem usar Git LFS. Componentes 3D antigos sem uso foram removidos; o esboço e as referências do simulador 2D foram preservados.
 
 PHPMailer é distribuído sob LGPL-2.1; licença e identificação da versão estão em `site/api/vendor/PHPMailer/`. O transporte SMTP usa TLS e mantém a validação de certificado. Referência da hospedagem: https://forum.infinityfree.com/t/support-for-php-mailer/115366
+
+## WampServer e Entrega 5
+
+No WampServer, coloque a pasta do projeto em `C:\wamp64\www\hairstyle` (ou na pasta www da sua instalação), inicie Apache e MySQL/MariaDB e siga a mesma importação SQL acima. Abra `http://localhost/hairstyle/`.
+
+As sete fotos recentes de cores e penteados ficam em `imagem/` e usam Git LFS. Para gerar um ZIP independente dos originais, execute `git lfs pull` e depois `python scripts/empacotar.py`. O pacote gerado em `build/Hairstyle-PHP.zip` coloca essas imagens em `site/assets/images/simulator/` e ajusta o catálogo dentro do ZIP. Para hospedagem, envie o conteúdo de `site/` **extraído desse pacote**, não a pasta site original sem as sete fotos.
+
+Teste de regressão de formulário: com Apache iniciado e o repositório completo na pasta www, abra `http://localhost/hairstyle/tests/formularios.html`. O teste usa o módulo real de renderização. O registro e o roteiro de validação da Entrega 5 ficam em `docs/ENTREGA-5.md`.
