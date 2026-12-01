@@ -10,7 +10,6 @@ import {
   Field,
   Logo,
   Modal,
-  ModelControls,
   PageHead,
   ProductCard,
   Tabs,
@@ -33,12 +32,6 @@ export default function System() {
   const setChip = pageSetter("chip")
   const modal = pageValue("modal", false)
   const setModal = pageSetter("modal")
-  const yaw = pageValue("yaw", 0)
-  const setYaw = pageSetter("yaw")
-  const zoom = pageValue("zoom", 1)
-  const setZoom = pageSetter("zoom")
-  const auto = pageValue("auto", false)
-  const setAuto = pageSetter("auto")
   const base = window.location.pathname
   return html`<div>
       ${PageHead({ eyebrow: "Design system", title: "Hairstyle UI.", sub: "Componentes, cores e tipografia que sustentam toda a plataforma." })}
@@ -141,13 +134,6 @@ export default function System() {
             ${CutCard({ hair: { ...DEFAULT_HAIR, cut: "degrade", length: 1 }, title: "Degrad\u00EA", desc: "Padr\u00E3o" })}
             <div class="lg:col-span-2">${ProductCard({ p: PRODUCTS[1] })}</div>
           </div>
-        `,
-        })}
-        ${Block({
-          title: "Controles 3D",
-          dark: true,
-          children: html`
-          <div class="flex justify-center">${ModelControls({ yaw: yaw, setYaw: setYaw, zoom: zoom, setZoom: setZoom, auto: auto, setAuto: setAuto })}</div>
         `,
         })}
         ${Block({

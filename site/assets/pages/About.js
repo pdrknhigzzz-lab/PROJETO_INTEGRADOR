@@ -5,14 +5,15 @@ const aboutImage = new URL("../images/pag-sobre.webp", import.meta.url).href
 
 export default function About() {
   return html`<div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
-    ${Eyebrow({ children: html`Sobre a Hairstyle` })}
-    <div class="mt-6 grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
-      <div>
-        <h1 class="font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] md:text-6xl">Cuidado capilar começa com informação e boas conversas.</h1>
-        <div class="mt-8 max-w-xl space-y-4 text-lg leading-relaxed text-ink/65">
-          <p>A Hairstyle nasceu para aproximar pessoas de informações e referências que ajudem nas escolhas relacionadas ao cabelo.</p>
-          <p>Reunimos conteúdos sobre estilos, cortes, cores e cuidados, além de uma proposta de conexão entre clientes e profissionais da área capilar.</p>
-          <p>Nosso objetivo é tornar a busca por referências mais simples e ajudar cada pessoa a conversar com profissionais com mais clareza sobre o que deseja.</p>
+      ${Eyebrow({ children: html`Sobre a Hairstyle` })}
+      <div class="mt-6 grid items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
+        <div>
+          <h1 class="font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] md:text-6xl">Ajudar você a visualizar seu próximo estilo antes de transformar seu cabelo.</h1>
+          <div class="mt-8 max-w-xl space-y-4 text-lg leading-relaxed text-ink/65">
+            <p>Muita gente procura referências na internet, tenta reproduzir o visual e se frustra com o resultado. A Hairstyle nasceu para resolver isso.</p>
+            <p>Aqui você escolhe uma foto de referência, experimenta combinações em um esboço 2D e leva os dois visuais favoritos para a conversa com o profissional.</p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">${Button({ onClick: () => go("simulador"), children: html`Começar simulação` })}${Button({ variant: "outline", onClick: () => go("contato"), children: html`Fale conosco` })}</div>
         </div>
         <div class="mt-8 flex flex-wrap gap-3">
           ${Button({ onClick: () => go("estilos"), children: html`Explorar estilos` })}

@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => {
     root: "site",
     base: process.env.FIGMA_PUBLIC_URL
       ? `${process.env.FIGMA_PUBLIC_URL}/`
-      : "/",
+      : "./",
     build: {
       outDir: "../dist",
       emptyOutDir: true,
@@ -52,7 +52,7 @@ function figmaSiteConfiguration(config) {
     return html.replace(`<!-- ${slotName} -->`, content)
   }
 
-  const title = config.title ?? "Hairstyle — Simulador 3D Capilar"
+  const title = config.title ?? "Hairstyle — Consultoria Capilar"
   const description = config.description ?? ""
   const favicon = config.icons?.icon ?? ""
   const socialImage = config.openGraph?.image ?? ""
@@ -106,6 +106,7 @@ function figmaSiteConfiguration(config) {
 
         const tags = []
         if (description) {
+          result = result.replace(/<meta name="description"[^>]*>/, "")
           tags.push({
             tag: "meta",
             attrs: { name: "description", content: description },

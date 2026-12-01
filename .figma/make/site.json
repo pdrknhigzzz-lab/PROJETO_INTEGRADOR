@@ -1,10 +1,11 @@
 {
-  "description": "A aplicação oferece a mesma experiência do projeto original, atendendo usuários que precisam de suas funcionalidades em uma versão feita com HTML, CSS, JavaScript e PHP.",
+  "description": "Explore referências de cortes e cuidados, experimente combinações no simulador 2D e compare seus visuais.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
-  }
+  },
+  "title": "Hairstyle — Consultoria Capilar"
 }

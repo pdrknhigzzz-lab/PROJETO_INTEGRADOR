@@ -17,6 +17,12 @@ O aplicativo está em `site/`. Instale as dependências com `npm install` e exec
 
 ## Observações
 
-- O site não possui integração com banco de dados ou back-end neste momento.
+- A versão estática pode ser apresentada diretamente pelo Live Server.
 - Formulários, login e recursos de conta são demonstrativos.
 - O catálogo apresenta referências e informações; não realiza transformação digital de fotografias.
+
+## Estúdio 2D
+
+O simulador combina fotografias de referência e um esboço que responde a corte, cor, comprimento, textura, penteado e formato de rosto. As fichas, as comparações e os favoritos ficam neste navegador. O estúdio funciona em um servidor estático, inclusive com Live Server abrindo `site/index.html`.
+
+As referências otimizadas estão em `site/assets/images/simulator/`. Para as demais mídias do projeto, faça o checkout com Git LFS. Use `pnpm build` para gerar a versão de distribuição.
