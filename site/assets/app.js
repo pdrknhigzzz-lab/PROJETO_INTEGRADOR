@@ -17,7 +17,6 @@ const pages = {
   contato: Contact,
   sobre: About,
 }
-const fullscreen = new Set([])
 let currentRoute
 let modalTrigger
 
@@ -41,7 +40,7 @@ function render() {
     <div class="min-h-screen bg-white">
       ${Header({ route, dark: route === "inicio" || route === "profissionais" })}
       <main>${pages[route]()}</main>
-      ${!fullscreen.has(route) && Footer()}
+      ${Footer()}
     </div>
   `,
     changed,
