@@ -87,7 +87,7 @@ Não envie `database/`, `tests/`, `scripts/`, `var/`, `.git/` ou credenciais de 
 
 ### Aparência
 
-O botão de lua/sol no cabeçalho alterna entre modo claro e escuro. A escolha é salva neste navegador, vale para todas as páginas e se sincroniza entre abas da mesma origem. No primeiro acesso, o site segue o tema do sistema. O botão de monitor volta a acompanhar o sistema; no celular, essa opção fica no menu como **Tema do sistema**.
+O botão de lua/sol no cabeçalho alterna entre modo claro e escuro. A escolha é salva neste navegador, vale para todas as páginas e se sincroniza entre abas da mesma origem. No primeiro acesso, o site segue o tema do sistema.
 
 O tema é aplicado antes de carregar o aplicativo para evitar o flash claro. Fotos, cores de cabelo, formulários preenchidos e configurações do simulador são preservados. Se o navegador bloquear o armazenamento, a troca continua funcionando durante a navegação, mas pode não ser mantida após recarregar a página.
 
@@ -119,3 +119,7 @@ No WampServer, coloque a pasta do projeto em `C:\wamp64\www\hairstyle` (ou na pa
 As sete fotos recentes de cores e penteados ficam em `imagem/` e usam Git LFS. Para gerar um ZIP independente dos originais, execute `git lfs pull` e depois `python scripts/empacotar.py`. O pacote gerado em `build/Hairstyle-PHP.zip` coloca essas imagens em `site/assets/images/simulator/` e ajusta o catálogo dentro do ZIP. Para hospedagem, envie o conteúdo de `site/` **extraído desse pacote**, não a pasta site original sem as sete fotos.
 
 Teste de regressão de formulário: com Apache iniciado e o repositório completo na pasta www, abra `http://localhost/hairstyle/tests/formularios.html`. O teste usa o módulo real de renderização. O registro e o roteiro de validação da Entrega 5 ficam em `docs/ENTREGA-5.md`.
+
+### Atualização no localhost
+
+Atualize a branch `feat/modo-escuro` também na pasta `C:\wamp64\www\PROJETO_INTEGRADOR`, incluindo o `index.html` da raiz e os arquivos `.htaccess`. Abra `http://localhost/PROJETO_INTEGRADOR/` e pressione **Ctrl + F5**. O Apache prioriza o `index.html` do aplicativo; as entradas de JavaScript e CSS do tema têm versão para evitar arquivos antigos em cache. Live Server e localhost usam origens diferentes, portanto cada um guarda sua própria escolha de tema.

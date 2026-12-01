@@ -1,6 +1,6 @@
 import { html, attr, renderInto, resetActions, runAction } from "./lib/dom.js"
 import { resetPage, appState, go } from "./lib/store.js"
-import { Footer, Header } from "./components/Shell.js"
+import { Footer, Header } from "./components/Shell.js?v=20261201-2"
 import Landing from "./pages/Landing.js"
 import Simulator from "./pages/Simulator.js"
 import Face from "./pages/Face.js"

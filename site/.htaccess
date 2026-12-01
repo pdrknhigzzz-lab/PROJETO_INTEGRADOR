@@ -1,0 +1,8 @@
+Options -Indexes
+# Always open the current application shell in Apache/WampServer.
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

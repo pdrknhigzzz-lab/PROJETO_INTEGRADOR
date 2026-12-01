@@ -10,9 +10,10 @@ import { resolve, extname } from "node:path"
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || "playwright")
 const project = fileURLToPath(new URL("../", import.meta.url))
 const server = createServer(async (request, response) => {
-  const pathname = decodeURIComponent(
+  let pathname = decodeURIComponent(
     new URL(request.url, "http://localhost").pathname,
   )
+  pathname = pathname.replace(/^\/PROJETO_INTEGRADOR(?=\/)/, "")
   const path = resolve(
     project,
     "." + pathname + (pathname.endsWith("/") ? "index.html" : ""),
@@ -177,18 +178,12 @@ try {
       "SenhaDeTeste123",
     "Keyboard toggle preserves the form",
   )
-  await page
-    .getByRole("button", { name: "Usar tema do sistema", exact: true })
-    .click()
+  await page.evaluate(() => localStorage.removeItem("hairstyle-theme"))
+  await page.reload()
+  await page.locator('main[aria-busy="false"]').waitFor()
   await expectTheme(page, "light")
   await page.emulateMedia({ colorScheme: "dark" })
   await expectTheme(page, "dark")
-  check(
-    (await page
-      .getByRole("button", { name: "Usar tema do sistema", exact: true })
-      .getAttribute("aria-pressed")) === "true",
-    "System mode is announced",
-  )
   await page.emulateMedia({ colorScheme: "light" })
   await expectTheme(page, "light")
   await page.evaluate(() =>
@@ -197,9 +192,7 @@ try {
   await other.emulateMedia({ colorScheme: "dark" })
   await expectTheme(other, "dark")
   check(
-    (await other
-      .getByRole("button", { name: "Usar tema do sistema", exact: true })
-      .getAttribute("aria-pressed")) === "true",
+    (await theme(other)) === "dark",
     "Invalid preference falls back to system",
   )
   await page.evaluate(() => localStorage.clear())
@@ -208,9 +201,15 @@ try {
   await ctx.close()
 
   // Inline initialization must work even before the app module runs.
-  for (const entry of ["", "site/", "dist/"]) {
+  for (const entry of [
+    "",
+    "site/",
+    "dist/",
+    "PROJETO_INTEGRADOR/",
+    "PROJETO_INTEGRADOR/site/",
+  ]) {
     const early = await context({ colorScheme: "dark" })
-    await early.route("**/assets/*.js", (route) => route.abort())
+    await early.route("**/assets/*.js*", (route) => route.abort())
     const p = await early.newPage()
     await p.goto(`${base}/${entry}`, { waitUntil: "domcontentloaded" })
     check(
@@ -452,15 +451,34 @@ try {
     "Validation message remains visible",
   )
   await auth.getByRole("button", { name: "Menu", exact: true }).click()
-  await auth
-    .getByRole("button", { name: "Usar tema do sistema", exact: true })
-    .click()
   check(
     (await auth
       .getByRole("button", { name: "Usar tema do sistema", exact: true })
-      .getAttribute("aria-pressed")) === "true",
-    "Mobile menu exposes the system preference",
+      .count()) === 0,
+    "System button removed from mobile menu",
   )
+  for (const entry of [
+    "PROJETO_INTEGRADOR/",
+    "PROJETO_INTEGRADOR/site/",
+    "dist/",
+  ]) {
+    await ready(auth, entry, "cuidados")
+    await setTheme(auth, "light")
+    await setTheme(auth, "dark")
+    check(
+      (await auth
+        .locator("body")
+        .evaluate((e) => getComputedStyle(e).backgroundColor)) ===
+        "rgb(21, 18, 27)",
+      `${entry}: dark colors load under project directory`,
+    )
+    check(
+      (await auth
+        .getByRole("button", { name: "Usar tema do sistema", exact: true })
+        .count()) === 0,
+      `${entry}: no system button`,
+    )
+  }
   check(errors.length === 0, `No JavaScript errors: ${errors.join(", ")}`)
   console.log(
     `OK: ${checks} checks — themes, storage, first paint, forms, modal, simulator and responsive pages. API mocked; database untouched.`,
