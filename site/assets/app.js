@@ -2,8 +2,6 @@ import { html, renderInto, resetActions, runAction } from "./lib/dom.js"
 import { resetPage } from "./lib/store.js"
 import { Footer, Header } from "./components/Shell.js"
 import Landing from "./pages/Landing.js"
-import Simulator from "./pages/Simulator.js"
-import Face from "./pages/Face.js"
 import Explore from "./pages/Explore.js"
 import Care from "./pages/Care.js"
 import Profile from "./pages/Profile.js"
@@ -11,15 +9,11 @@ import Auth from "./pages/Auth.js"
 import Pro from "./pages/Pro.js"
 import Contact from "./pages/Contact.js"
 import Dashboard from "./pages/Dashboard.js"
-import Compare from "./pages/Compare.js"
-import System from "./pages/System.js"
 import About from "./pages/About.js"
 
 const root = document.getElementById("root")
 const pages = {
   inicio: Landing,
-  simulador: Simulator,
-  rosto: Face,
   estilos: Explore,
   cuidados: Care,
   perfil: Profile,
@@ -29,11 +23,9 @@ const pages = {
   profissionais: Pro,
   contato: Contact,
   dashboard: Dashboard,
-  comparar: Compare,
-  sistema: System,
   sobre: About,
 }
-const fullscreen = new Set(["simulador", "entrar", "cadastro", "recuperar"])
+const fullscreen = new Set(["entrar", "cadastro", "recuperar"])
 let currentRoute
 let modalTrigger
 
@@ -74,7 +66,6 @@ function render() {
       modalTrigger.focus({ preventScroll: true })
     modalTrigger = null
   }
-
 }
 
 for (const type of ["click", "input", "submit"]) {
