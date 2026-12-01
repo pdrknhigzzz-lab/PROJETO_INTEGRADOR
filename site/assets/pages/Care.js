@@ -64,7 +64,7 @@ export default function Care() {
         <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
           ${Eyebrow({ children: html`Cuidados capilares` })}
           <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] md:text-6xl">Seu cabelo também precisa de cuidados.</h1>
-          <p class="mt-5 max-w-xl text-lg text-ink/60">Informe o tipo do seu cabelo e encontre produtos e rotinas relacionados às suas características.</p>
+          <p class="mt-5 max-w-xl text-lg text-ink/60">Conheça práticas e produtos que podem fazer parte de uma rotina de cuidados capilares.</p>
 
           <div class="mt-12 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
             ${Card({
@@ -128,7 +128,7 @@ export default function Care() {
                 </div>`
             })}
           </div>
-          <div class="mt-10 flex justify-center">${Button({ onClick: () => go("simulador"), children: html`Testar um novo visual` })}</div>
+          <div class="mt-10 flex justify-center">${Button({ onClick: () => go("estilos"), children: html`Explorar estilos` })}</div>
         </div>
       </div>
     </div>`
