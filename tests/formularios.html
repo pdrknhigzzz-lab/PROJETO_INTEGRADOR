@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Hairstyle - Teste de regressão de formulário</title>
+<main id="root"></main>
+<pre id="result">Executando...</pre>
+<script type="module">
+import { html, attr, renderInto } from '../site/assets/lib/dom.js'
+const root = document.querySelector('#root')
+const tests = []
+function check(label, condition) { tests.push({ label, passed: Boolean(condition) }) }
+const view = (name, length, notice = '') => html`<form><input name="name"${attr('value', name)}><input name="length" type="range" min="0" max="2"${attr('value', length)}><input name="message"><textarea name="note"></textarea><span>${notice}</span></form>`
+renderInto(root, view('Nome inicial', 2))
+const name = root.querySelector('[name=name]')
+name.value = 'Nome digitado'
+name.focus()
+root.querySelector('[name=message]').value = 'Mensagem'
+root.querySelector('[name=note]').value = 'Texto livre'
+renderInto(root, view('Nome inicial', 2, 'Erro de validação'))
+check('Preserva nome editado', name.value === 'Nome digitado')
+check('Preserva foco', document.activeElement === name)
+check('Preserva campo livre', root.querySelector('[name=message]').value === 'Mensagem')
+check('Preserva textarea', root.querySelector('[name=note]').value === 'Texto livre')
+renderInto(root, view('Nome atualizado', 0))
+check('Atualiza valor controlado', name.value === 'Nome atualizado')
+check('Atualiza slider controlado', root.querySelector('[name=length]').value === '0')
+const unsafe = '<script>unsafe</' + 'script>'
+renderInto(root, view(unsafe, 1))
+check('Escapa valor de formulário', name.value === unsafe && !root.querySelector('script'))
+window.results = tests
+document.querySelector('#result').textContent = tests.map(t => (t.passed ? 'OK' : 'FALHA') + ' - ' + t.label).join('\n')
+</script>
+</html>
