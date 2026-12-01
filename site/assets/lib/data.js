@@ -58,7 +58,13 @@ export const LENGTH_PHOTOS = [
   CUTS.find((c) => c.id === "longo"),
 ]
 export const COLORS = [
-  { name: "Preto", hex: "#1a1416", group: "Naturais" },
+  {
+    photo: new URL("../../../imagem/tom-preto.webp", import.meta.url).href,
+    alt: "Cabelo preto em camadas",
+    name: "Preto",
+    hex: "#1a1416",
+    group: "Naturais",
+  },
   {
     photo: new URL("../images/simulator/tom-castanho.webp", import.meta.url)
       .href,
@@ -82,20 +88,80 @@ export const COLORS = [
     hex: "#d9b36c",
     group: "Naturais",
   },
-  { name: "Platinado", hex: "#e7e0d2", group: "Naturais" },
-  { name: "Ruivo", hex: "#a8431f", group: "Naturais" },
+  {
+    photo: new URL("../../../imagem/tom-platinado.webp", import.meta.url).href,
+    alt: "Cabelo loiro platinado em camadas",
+    name: "Platinado",
+    hex: "#e7e0d2",
+    group: "Naturais",
+  },
+  {
+    photo: new URL("../../../imagem/tom-ruivo.webp", import.meta.url).href,
+    alt: "Cabelo ruivo acobreado em camadas",
+    name: "Ruivo",
+    hex: "#a8431f",
+    group: "Naturais",
+  },
 ]
 export const TEXTURES = [
-  { id: "liso", name: "Liso", desc: "Tipo 1" },
-  { id: "ondulado", name: "Ondulado", desc: "Tipo 2" },
-  { id: "cacheado", name: "Cacheado", desc: "Tipo 3" },
-  { id: "crespo", name: "Crespo", desc: "Tipo 4" },
+  {
+    id: "liso",
+    name: "Liso",
+    desc: "Tipo 1",
+    photo: new URL("../images/textures/liso.png", import.meta.url).href,
+    alt: "Cabelo liso longo",
+  },
+  {
+    id: "ondulado",
+    name: "Ondulado",
+    desc: "Tipo 2",
+    photo: new URL("../images/textures/ondulado.jpg", import.meta.url).href,
+    alt: "Cabelo ondulado",
+  },
+  {
+    id: "cacheado",
+    name: "Cacheado",
+    desc: "Tipo 3",
+    photo: new URL("../images/textures/cacheado.jpg", import.meta.url).href,
+    alt: "Cabelo cacheado",
+  },
+  {
+    id: "crespo",
+    name: "Crespo",
+    desc: "Tipo 4",
+    photo: new URL("../images/textures/crespo.png", import.meta.url).href,
+    alt: "Cabelo crespo",
+  },
 ]
 export const STYLES = [
-  { id: "natural", name: "Solto", desc: "Natural" },
-  { id: "franja", name: "Franja", desc: "Com franja" },
-  { id: "coque", name: "Coque", desc: "Preso no alto" },
-  { id: "rabo", name: "Rabo", desc: "Rabo baixo" },
+  {
+    id: "natural",
+    name: "Solto",
+    desc: "Natural",
+    photo: new URL("../../../imagem/solto.png", import.meta.url).href,
+    alt: "Cabelo longo solto",
+  },
+  {
+    id: "franja",
+    name: "Franja",
+    desc: "Com franja",
+    photo: new URL("../../../imagem/franja.png", import.meta.url).href,
+    alt: "Cabelo com franja",
+  },
+  {
+    id: "coque",
+    name: "Coque",
+    desc: "Preso no alto",
+    photo: new URL("../../../imagem/coque.png", import.meta.url).href,
+    alt: "Cabelo preso em coque",
+  },
+  {
+    id: "rabo",
+    name: "Rabo",
+    desc: "Rabo de cavalo",
+    photo: new URL("../../../imagem/rabo%20de%20cavalo.png", import.meta.url).href,
+    alt: "Cabelo preso em rabo de cavalo",
+  },
 ]
 export const FACES = [
   {

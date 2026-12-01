@@ -84,8 +84,8 @@ export function resetActions() {
 export function runAction(element, type, value) {
   const id = element?.getAttribute(`data-action-${type}`)
   if (id == null || !handlers[id]) return false
-  handlers[id](value)
-  return true
+  const result = handlers[id](value)
+  return result && typeof result.then === "function" ? result : true
 }
 
 function matches(old, next) {

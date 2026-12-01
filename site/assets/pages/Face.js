@@ -5,7 +5,7 @@ import { Badge, Button, Card, Chip, Eyebrow } from "../components/ui.js"
 import { FACES, LENGTHS, TEXTURES } from "../lib/data.js"
 import { go, appState } from "../lib/store.js"
 export default function Face() {
-  const { hair, setHair } = appState()
+  const { hair, setHair, updateProfile, user } = appState()
   const face = FACES.find((f) => f.id === hair.face)
   return html`<div class="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20">
       ${Eyebrow({ children: html`Etapa 01 · Conheça seu perfil` })}
@@ -14,7 +14,7 @@ export default function Face() {
         <div class="relative overflow-hidden rounded-[2rem] bg-ink p-6">
           <div class="absolute inset-0 grain-grid opacity-70"></div>
           <div class="relative mx-auto aspect-[5/6] max-w-[440px]">
-            ${HairSketch({hair,id:"face",className:"face-sketch"})}
+            ${HairSketch({ hair, id: "face", className: "face-sketch" })}
           </div>
           <div class="relative mt-4 flex items-center justify-between text-white">
             <div>
@@ -78,6 +78,26 @@ export default function Face() {
             ${Info({ size: 18, className: "mt-0.5 shrink-0 text-violet" })}
             O desenho acompanha o formato de rosto selecionado. Use as proporções ilustrativas como referência para conversar com seu cabeleireiro.
           </div>
+          ${Button({
+            variant: "outline",
+            className: "w-full",
+            onClick: async () => {
+              if (!user) {
+                go("entrar")
+                return
+              }
+              await updateProfile({
+                face: hair.face,
+                texture: hair.texture,
+                length: hair.length,
+              })
+            },
+            children: html`${
+              user
+                ? "Salvar perfil capilar na minha conta"
+                : "Entrar para salvar meu perfil capilar"
+            }`,
+          })}
           ${Button({ size: "lg", className: "w-full", iconRight: ArrowRight({ size: 18 }), onClick: () => go("simulador"), children: html`Explorar estilos no simulador` })}
         </div>
       </div>

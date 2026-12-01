@@ -1,14 +1,5 @@
 import { html, attr, attrs } from "../lib/dom.js"
-import {
-  Check,
-  X,
-  RotateCcw,
-  RotateCw,
-  ZoomIn,
-  ZoomOut,
-  Pause,
-  Play,
-} from "../lib/icons.js"
+import { Check, X } from "../lib/icons.js"
 import { CutPhoto } from "./HairPreview.js"
 export const cx = (...a) => a.filter(Boolean).join(" ")
 /* ---------- Logo ---------- */
@@ -72,8 +63,8 @@ export function Field({ label, hint, icon, error, textarea, ...p }) {
         ${icon && html`<span class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-ink/40 [&amp;>svg]:size-[18px]">${icon}</span>`}
         ${
           textarea
-            ? html`<textarea${attrs(p)}${attr("class", cx(base, "min-h-32 py-3"))}></textarea>`
-            : html`<input${attrs(p)}${attr("class", cx(base, "h-12"))}>`
+            ? html`<textarea${attrs({ "aria-label": label, "aria-description": hint || error, ...p })}${attr("class", cx(base, "min-h-32 py-3"))}></textarea>`
+            : html`<input${attrs({ "aria-label": label, "aria-description": hint || error, ...p })}${attr("class", cx(base, "h-12"))}>`
         }
       </span>
       ${(hint || error) && html`<span${attr("class", cx("mt-1.5 block text-xs", error ? "text-red-500" : "text-ink/50"))}>${error || hint}</span>`}
@@ -130,7 +121,10 @@ export function CutCard({
         ${
           image
             ? html`<img${attr("src", image)}${attr("alt", imageAlt ?? title)} width="1254" height="1254" loading="lazy" decoding="async" class="h-full w-full object-contain transition group-hover:scale-105">`
-            : CutPhoto({cut:hair.cut,className:"h-full w-full object-cover"})
+            : CutPhoto({
+                cut: hair.cut,
+                className: "h-full w-full object-cover",
+              })
         }
       </div>
       <div class="flex items-center justify-between px-3 py-2.5">
@@ -192,41 +186,6 @@ export function Modal({ open, onClose, title, children }) {
         <h3 class="pr-8 font-display text-2xl font-semibold tracking-tight">${title}</h3>
         <div class="mt-4">${children}</div>
       </div>
-    </div>`
-}
-/* ---------- Model controls (3D) ---------- */
-export function ModelControls({
-  yaw,
-  setYaw,
-  zoom,
-  setZoom,
-  auto,
-  setAuto,
-  dark = true,
-}) {
-  const views = [
-    ["Frente", -0],
-    ["Lateral", 90],
-    ["Costas", 180],
-  ]
-  const norm = ((yaw % 360) + 360) % 360
-  const active = (v) => Math.abs(((norm - v + 540) % 360) - 180) < 20
-  const btn =
-    "grid size-9 place-items-center rounded-full transition text-white/80 hover:bg-white/15 hover:text-white"
-  return html`<div${attr("class", cx("flex flex-wrap items-center justify-center gap-1 rounded-full border p-1.5 backdrop-blur-xl", dark ? "border-white/12 bg-ink/60" : "border-ink/10 bg-white/80"))}>
-      <button${attr("class", btn)} aria-label="Girar à esquerda"${attr("onClick", () => setYaw(yaw - 45))}>${RotateCcw({ size: 17 })}</button>
-      <div class="flex rounded-full bg-white/8 p-0.5">
-        ${views.map(([l, v]) => html`<button${attr("data-key", l)}${attr("onClick", () => setYaw(Math.round(yaw / 360) * 360 + v))}${attr("class", cx("h-8 rounded-full px-3 text-xs font-medium transition", active(v) ? "bg-white text-ink" : "text-white/70 hover:text-white"))}>${l}</button>`)}
-      </div>
-      <button${attr("class", btn)} aria-label="Girar à direita"${attr("onClick", () => setYaw(yaw + 45))}>${RotateCw({ size: 17 })}</button>
-      <span class="mx-1 h-5 w-px bg-white/15"></span>
-      <button${attr("class", btn)} aria-label="Diminuir zoom"${attr("onClick", () => setZoom(Math.max(0.7, +(zoom - 0.15).toFixed(2))))}>${ZoomOut({ size: 17 })}</button>
-      <span class="w-11 text-center font-mono text-xs text-white/70">${Math.round(zoom * 100)}%</span>
-      <button${attr("class", btn)} aria-label="Aumentar zoom"${attr("onClick", () => setZoom(Math.min(1.8, +(zoom + 0.15).toFixed(2))))}>${ZoomIn({ size: 17 })}</button>
-      <span class="mx-1 h-5 w-px bg-white/15"></span>
-      <button${attr("class", cx(btn, auto && "bg-violet text-white"))} aria-label="Rotação automática"${attr("aria-pressed", auto)}${attr("onClick", () => setAuto(!auto))}>${
-        auto ? Pause({ size: 16 }) : Play({ size: 16 })
-      }</button>
     </div>`
 }
 /* ---------- Section primitives ---------- */

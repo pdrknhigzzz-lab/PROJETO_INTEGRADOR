@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "^(config.*|bootstrap|functions)\.php$">
+  Require all denied
+</FilesMatch>

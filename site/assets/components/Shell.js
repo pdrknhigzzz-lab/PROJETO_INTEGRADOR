@@ -44,7 +44,7 @@ export function Header({ route, dark }) {
           ${
             user
               ? html`<div class="relative">
-              <button${attr("onClick", () => setMenu(!menu))} aria-label="Conta"${attr("aria-expanded",menu)} class="flex items-center gap-2 rounded-full p-1 pr-3 hover:bg-ink/5">
+              <button${attr("onClick", () => setMenu(!menu))} aria-label="Conta"${attr("aria-expanded", menu)} class="flex items-center gap-2 rounded-full p-1 pr-3 hover:bg-ink/5">
                 ${Avatar({ name: user.name, size: 34 })}
                 <span class="hidden text-sm font-medium sm:block">${user.name}</span>
               </button>
@@ -53,8 +53,8 @@ export function Header({ route, dark }) {
                 html`<div class="absolute right-0 top-12 w-52 rounded-2xl border border-ink/10 bg-white p-2 text-ink shadow-xl">
                   <button${attr("onClick", () => nav("dashboard"))} class="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-mist">${LayoutGrid({ size: 16 })}Dashboard</button>
                   <button${attr("onClick", () => nav("perfil"))} class="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-mist">${User({ size: 16 })}Meu perfil</button>
-                  <button${attr("onClick", () => {
-                    logout()
+                  <button${attr("onClick", async () => {
+                    await logout()
                     nav("inicio")
                   })} class="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-sm hover:bg-mist">${LogOut({ size: 16 })}Sair</button>
                 </div>`
@@ -65,7 +65,7 @@ export function Header({ route, dark }) {
               ${Button({ size: "sm", onClick: () => nav("simulador"), className: "header-contact", children: html`Experimentar agora` })}
             `
           }
-          <button${attr("class", cx("grid size-10 place-items-center rounded-full lg:hidden", dark ? "hover:bg-white/10" : "hover:bg-ink/5"))} aria-label="Menu"${attr("aria-expanded",open)}${attr("onClick", () => setOpen(!open))}>
+          <button${attr("class", cx("grid size-10 place-items-center rounded-full lg:hidden", dark ? "hover:bg-white/10" : "hover:bg-ink/5"))} aria-label="Menu"${attr("aria-expanded", open)}${attr("onClick", () => setOpen(!open))}>
             ${open ? X({ size: 20 }) : Menu({ size: 20 })}
           </button>
         </div>
