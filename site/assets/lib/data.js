@@ -1,20 +1,19 @@
 export const DEFAULT_HAIR = {
   cut: "repicado",
-  length: 3,
+  length: 2,
   color: "#4a2c20",
   texture: "ondulado",
   style: "natural",
   face: "oval",
 }
 export const CUTS = [
-  { id: "curto", name: "Curto", desc: "Prático e leve", length: 1 },
-  { id: "medio", name: "Médio", desc: "Na altura do queixo", length: 2 },
-  { id: "longo", name: "Longo", desc: "Até os ombros", length: 3 },
-  { id: "degrade", name: "Degradê", desc: "Laterais suaves", length: 1 },
-  { id: "repicado", name: "Repicado", desc: "Camadas em movimento", length: 3 },
-  { id: "classico", name: "Clássico", desc: "Atemporal e limpo", length: 1 },
+  { id: "curto", name: "Curto", desc: "Prático e leve", length: 0 },
+  { id: "longo", name: "Longo", desc: "Até os ombros", length: 2 },
+  { id: "degrade", name: "Degradê", desc: "Laterais suaves", length: 0 },
+  { id: "repicado", name: "Repicado", desc: "Camadas em movimento", length: 2 },
+  { id: "classico", name: "Clássico", desc: "Atemporal e limpo", length: 0 },
 ]
-export const LENGTHS = ["Curtíssimo", "Curto", "Médio", "Longo", "Extralongo"]
+export const LENGTHS = ["Curto", "Médio", "Longo"]
 export const COLORS = [
   { name: "Preto", hex: "#1a1416", group: "Naturais" },
   { name: "Castanho", hex: "#4a2c20", group: "Naturais" },
@@ -22,11 +21,6 @@ export const COLORS = [
   { name: "Loiro", hex: "#d9b36c", group: "Naturais" },
   { name: "Platinado", hex: "#e7e0d2", group: "Naturais" },
   { name: "Ruivo", hex: "#a8431f", group: "Naturais" },
-  { name: "Violeta", hex: "#8a4dff", group: "Fantasia" },
-  { name: "Lilás", hex: "#c9a6ff", group: "Fantasia" },
-  { name: "Rosa", hex: "#ff6fb5", group: "Fantasia" },
-  { name: "Azul", hex: "#3b8cff", group: "Fantasia" },
-  { name: "Verde", hex: "#20c997", group: "Fantasia" },
 ]
 export const TEXTURES = [
   { id: "liso", name: "Liso", desc: "Tipo 1" },
@@ -90,7 +84,7 @@ export const SEED_LOOKS = [
     date: "Ontem",
     hair: {
       cut: "curto",
-      length: 1,
+      length: 0,
       color: "#d9b36c",
       texture: "liso",
       style: "franja",
@@ -103,8 +97,8 @@ export const SEED_LOOKS = [
     date: "Há 3 dias",
     hair: {
       cut: "longo",
-      length: 3,
-      color: "#8a4dff",
+      length: 2,
+      color: "#4a2c20",
       texture: "cacheado",
       style: "natural",
       face: "oval",
@@ -116,7 +110,7 @@ export const SEED_LOOKS = [
     date: "Há 1 semana",
     hair: {
       cut: "degrade",
-      length: 1,
+      length: 0,
       color: "#1a1416",
       texture: "liso",
       style: "natural",
@@ -128,7 +122,7 @@ export const SEED_LOOKS = [
     name: "Coque crespo",
     date: "Há 2 semanas",
     hair: {
-      cut: "medio",
+      cut: "repicado",
       length: 2,
       color: "#4a2c20",
       texture: "crespo",
@@ -142,7 +136,7 @@ export const SEED_LOOKS = [
     date: "Há 1 mês",
     hair: {
       cut: "longo",
-      length: 4,
+      length: 2,
       color: "#a8431f",
       texture: "ondulado",
       style: "natural",
