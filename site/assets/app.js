@@ -4,11 +4,8 @@ import { Footer, Header } from "./components/Shell.js"
 import Landing from "./pages/Landing.js"
 import Explore from "./pages/Explore.js"
 import Care from "./pages/Care.js"
-import Profile from "./pages/Profile.js"
-import Auth from "./pages/Auth.js"
 import Pro from "./pages/Pro.js"
 import Contact from "./pages/Contact.js"
-import Dashboard from "./pages/Dashboard.js"
 import About from "./pages/About.js"
 
 const root = document.getElementById("root")
@@ -16,16 +13,11 @@ const pages = {
   inicio: Landing,
   estilos: Explore,
   cuidados: Care,
-  perfil: Profile,
-  entrar: () => Auth({ mode: "entrar" }),
-  cadastro: () => Auth({ mode: "cadastro" }),
-  recuperar: () => Auth({ mode: "recuperar" }),
   profissionais: Pro,
   contato: Contact,
-  dashboard: Dashboard,
   sobre: About,
 }
-const fullscreen = new Set(["entrar", "cadastro", "recuperar"])
+const fullscreen = new Set([])
 let currentRoute
 let modalTrigger
 
