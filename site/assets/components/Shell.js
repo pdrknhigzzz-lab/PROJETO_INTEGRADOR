@@ -1,7 +1,7 @@
 import { html, attr } from "../lib/dom.js"
 import { pageValue, pageSetter } from "../lib/store.js"
 import { Menu, X, LayoutGrid, User, LogOut, Moon, Sun } from "../lib/icons.js"
-import { isDarkTheme, setTheme, themePreference } from "../lib/theme.js"
+import { isDarkTheme, setTheme } from "../lib/theme.js"
 import { Avatar, Button, Logo, cx } from "./ui.js"
 import { go, appState } from "../lib/store.js"
 
@@ -14,13 +14,6 @@ const NAV = [
   ["sobre", "Sobre"],
   ["contato", "Contato"],
 ]
-
-function ThemeSystemButton({ mobile = false } = {}) {
-  return html`<button type="button"${attr("class", cx("theme-system", mobile && "theme-system-mobile"))} aria-label="Usar tema do sistema"${attr("aria-pressed", themePreference() === "system")}${attr("title", themePreference() === "system" ? "Seguindo o tema do sistema" : "Usar tema do sistema")}${attr("onClick", () => setTheme("system"))}>
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
-    ${mobile && html`<span>Tema do sistema</span>`}
-  </button>`
-}
 
 export function Header({ route, dark }) {
   const open = pageValue("open", false)
@@ -53,7 +46,6 @@ export function Header({ route, dark }) {
             <button type="button" class="theme-toggle" aria-label="Modo escuro"${attr("aria-pressed", isDarkTheme())}${attr("title", isDarkTheme() ? "Ativar modo claro" : "Ativar modo escuro")}${attr("onClick", () => setTheme(isDarkTheme() ? "light" : "dark"))}>
               ${isDarkTheme() ? Sun({ size: 19 }) : Moon({ size: 19 })}
             </button>
-            ${ThemeSystemButton()}
           </div>
           ${
             user
@@ -101,7 +93,6 @@ export function Header({ route, dark }) {
             ${!user && Button({ variant: dark ? "outline-light" : "outline", className: "flex-1", onClick: () => nav("entrar"), children: html`Entrar` })}
             ${Button({ className: "flex-1", onClick: () => nav("simulador"), children: html`Experimentar agora` })}
           </div>
-          ${ThemeSystemButton({ mobile: true })}
         </nav>`
       }
     </header>`
