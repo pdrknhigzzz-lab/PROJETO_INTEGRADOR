@@ -66,7 +66,7 @@ export default function System() {
           title: "Tipografia",
           children: html`
           <div class="space-y-3">
-            <div class="font-display text-6xl font-semibold tracking-[-0.04em]">Bricolage Grotesque</div>
+            <div class="system-type-sample font-display font-semibold tracking-[-0.04em]">Bricolage Grotesque</div>
             <p class="text-lg text-ink/70">Geist para textos de interface, leitura e formulários.</p>
             <p class="font-mono text-xs uppercase tracking-[0.18em] text-violet">Geist Mono · rótulos e dados</p>
           </div>
@@ -139,17 +139,20 @@ export default function System() {
         ${Block({
           title: "Responsivo",
           children: html`
-          <div class="flex flex-wrap items-start gap-8">
+          <div class="responsive-examples flex flex-wrap items-start gap-8">
             ${[
               ["Tablet · 820", 820, 1024, "simulador"],
               ["Mobile · 390", 390, 780, "simulador"],
               ["Mobile · 390", 390, 780, "inicio"],
             ].map(
-              ([l, w, h, r], i) => html`<figure${attr("data-key", i)}>
-                <div class="overflow-hidden rounded-[2rem] border-[6px] border-ink bg-white"${attr("style", { width: w * 0.55 + 12, height: h * 0.55 + 12 })}>
-                  <iframe${attr("title", `${l} ${r}`)}${attr("src", `${base}#/${r}`)} loading="lazy"${attr("style", { width: w, height: h, transform: "scale(.55)", transformOrigin: "0 0", border: 0 })}></iframe>
+              (
+                [l, w, h, r],
+                i,
+              ) => html`<figure class="responsive-example"${attr("data-key", i)}${attr("style", { maxWidth: `${w}px` })}>
+                <div class="responsive-device overflow-hidden rounded-[2rem] border-[6px] border-ink bg-white"${attr("style", { aspectRatio: `${w} / ${h}` })}>
+                  <iframe${attr("title", `${l} ${r}`)}${attr("src", `${base}#/${r}`)} loading="lazy" class="responsive-frame"></iframe>
                 </div>
-                <figcaption class="mt-3 font-mono text-xs uppercase tracking-wider text-ink/50">${l} · ${r}</figcaption>
+                <figcaption class="mt-3 font-mono text-xs uppercase tracking-wider text-ink/50">${l} px (máximo) · ${r}</figcaption>
               </figure>`,
             )}
           </div>

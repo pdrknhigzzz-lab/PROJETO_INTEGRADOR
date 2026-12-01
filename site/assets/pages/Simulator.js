@@ -229,7 +229,7 @@ export default function Simulator() {
           <span>${cutName(hair.cut)} · ${LENGTHS[hair.length]} · ${textureName(hair.texture)}</span>
           <span class="flex items-center gap-1.5"><span class="size-3 rounded-full border border-ink/15" ${attr("style", { background: hair.color })}></span>${colorName(hair.color)}</span>
         </div>
-        <div class="flex gap-2">
+        <div class="action-row">
           ${Button({
             className: "flex-1",
             icon: Bookmark({ size: 17 }),
@@ -261,7 +261,7 @@ export default function Simulator() {
           saved
             ? html`<div>
               <p class="text-sm text-ink/60">“${name.trim()}” foi adicionado aos seus estilos salvos. O visual está disponível na sua conta.</p>
-              <div class="mt-6 flex gap-2">
+              <div class="action-row mt-6">
                 ${Button({ className: "flex-1", onClick: () => go("visuais"), children: html`Ver meus estilos` })}
                 ${Button({ variant: "outline", onClick: () => setSaveOpen(false), children: html`Continuar` })}
               </div>

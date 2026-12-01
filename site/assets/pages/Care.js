@@ -76,7 +76,7 @@ export default function Care() {
             })}
             ${Card({
               children: html`
-              <div class="flex items-center justify-between">
+              <div class="flex flex-wrap items-center justify-between gap-2">
                 <h3 class="font-display text-xl font-semibold tracking-tight">Rotina de cuidados</h3>
                 ${Badge({ children: html`Semana` })}
               </div>
@@ -85,8 +85,8 @@ export default function Care() {
                   (
                     r,
                   ) => html`<div${attr("data-key", r.d)} class="flex items-center gap-4 py-3.5">
-                    <span class="w-10 font-mono text-xs uppercase text-ink/40">${r.d}</span>
-                    <span class="grid size-10 place-items-center rounded-xl bg-lilac-soft text-violet">${r.i({size:18})}</span>
+                    <span class="w-10 shrink-0 font-mono text-xs uppercase text-ink/40">${r.d}</span>
+                    <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-lilac-soft text-violet">${r.i({ size: 18 })}</span>
                     <div><div class="text-[15px] font-medium">${r.t}</div><div class="text-sm text-ink/55">${r.n}</div></div>
                   </div>`,
                 )}

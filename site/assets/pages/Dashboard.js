@@ -27,19 +27,24 @@ export default function Dashboard() {
       i: Droplets,
       to: "cuidados",
     },
-    { t: "Favoritos", d: `${looks.filter(l => l.favorite).length} favoritos`, i: Heart, to: "perfil?aba=favoritos" },
+    {
+      t: "Favoritos",
+      d: `${looks.filter((l) => l.favorite).length} favoritos`,
+      i: Heart,
+      to: "perfil?aba=favoritos",
+    },
   ]
   return html`<div class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
       ${Eyebrow({ children: html`Dashboard` })}
       <h1 class="mt-3 font-display text-4xl font-semibold tracking-[-0.035em] md:text-6xl">Olá, ${name}!</h1>
       <p class="mt-3 text-xl text-ink/55">Qual estilo você quer experimentar hoje?</p>
 
-      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      <div class="dashboard-actions mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
         ${cards.map(
           (
             c,
           ) => html`<button${attr("data-key", c.t)}${attr("onClick", () => go(c.to))}${attr("class", `group flex aspect-[4/3] flex-col justify-between rounded-3xl p-5 text-left transition hover:-translate-y-1 ${c.dark ? "bg-violet text-white" : "border border-ink/10 bg-white"}`)}>
-            <span${attr("class", `grid size-11 place-items-center rounded-full ${c.dark ? "bg-white/20" : "bg-lilac-soft text-violet"}`)}>${c.i({size:20})}</span>
+            <span${attr("class", `grid size-11 place-items-center rounded-full ${c.dark ? "bg-white/20" : "bg-lilac-soft text-violet"}`)}>${c.i({ size: 20 })}</span>
             <div>
               <div class="font-display text-xl font-semibold tracking-tight">${c.t}</div>
               <div${attr("class", `text-sm ${c.dark ? "text-white/75" : "text-ink/50"}`)}>${c.d}</div>
@@ -49,7 +54,7 @@ export default function Dashboard() {
       </div>
 
       <section class="mt-16">
-        <div class="flex items-end justify-between">
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <h2 class="font-display text-2xl font-semibold tracking-tight md:text-3xl">Continue de onde parou</h2>
           <button${attr("onClick", () => go("perfil?aba=historico"))} class="text-sm font-medium text-violet hover:underline">Ver histórico</button>
         </div>
@@ -59,7 +64,11 @@ export default function Dashboard() {
             (l) => html`<button${attr("data-key", l.id)}${attr(
               "onClick",
               () => {
-                if (l.pair) { setCompare(l.pair); go("comparar"); return }
+                if (l.pair) {
+                  setCompare(l.pair)
+                  go("comparar")
+                  return
+                }
                 setHair(l.hair)
                 go("simulador")
               },
@@ -82,7 +91,7 @@ export default function Dashboard() {
             <p class="mt-4 text-white/60">Escolha um corte para abrir sua referência no simulador.</p>
             ${Button({ className: "mt-7", variant: "light", iconRight: ArrowRight({ size: 16 }), onClick: () => go("estilos"), children: html`Explorar estilos` })}
           </div>
-          <div class="grid grid-cols-3 gap-3">
+          <div class="dashboard-feature-cuts grid grid-cols-3 gap-3">
             ${[CUTS[3], CUTS[2], CUTS[1]].map(
               (c) => html`<button${attr("data-key", c.id)}${attr(
                 "onClick",
@@ -91,7 +100,7 @@ export default function Dashboard() {
                   go("simulador")
                 },
               )} class="overflow-hidden rounded-2xl bg-graphite text-left transition hover:bg-white/10">
-                ${CutPhoto({cut:c.id, className: "aspect-[5/6] w-full object-cover" })}
+                ${CutPhoto({ cut: c.id, className: "aspect-[5/6] w-full object-cover" })}
                 <div class="px-3 pb-3 text-sm font-medium">${c.name}</div>
               </button>`,
             )}

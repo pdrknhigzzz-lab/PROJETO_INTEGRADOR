@@ -57,7 +57,7 @@ export default function Auth({ mode }) {
     const next = params.get("proxima")
     go(["perfil", "visuais", "dashboard"].includes(next) ? next : "dashboard")
   }
-  return html`<div class="grid min-h-[calc(100vh-68px)] lg:grid-cols-2">
+  return html`<div class="auth-layout grid lg:grid-cols-2">
       <div class="flex items-center justify-center px-5 py-14">
         <form${attr("onSubmit", submit)} class="rise w-full max-w-sm">
           ${Logo({ size: 22 })}

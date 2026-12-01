@@ -159,7 +159,7 @@ export const STYLES = [
     id: "rabo",
     name: "Rabo",
     desc: "Rabo de cavalo",
-    photo: new URL("../../../imagem/rabo%20de%20cavalo.png", import.meta.url).href,
+    photo: new URL("../../../imagem/rabo de cavalo.png", import.meta.url).href,
     alt: "Cabelo preso em rabo de cavalo",
   },
 ]

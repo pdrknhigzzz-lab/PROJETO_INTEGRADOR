@@ -164,7 +164,7 @@ export default function Profile() {
 
           ${
             (tab === "salvos" || tab === "favoritos") &&
-            html`<div class="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
+            html`<div class="profile-looks mt-8 grid gap-4">
               ${(tab === "favoritos"
                 ? looks.filter((l) => l.favorite)
                 : looks
@@ -190,10 +190,10 @@ export default function Profile() {
             html`<ol class="mt-8 divide-y divide-ink/8 rounded-3xl border border-ink/8 bg-white">
               ${looks.map(
                 (l) => html`<li${attr("data-key", l.id)}>
-                  <button${attr("onClick", () => open(l))} class="flex w-full items-center gap-4 p-4 text-left hover:bg-mist">
-                    ${CutPhoto({ cut: l.hair.cut, className: "size-16 rounded-2xl bg-lilac-soft object-cover" })}
-                    <div class="flex-1"><div class="font-medium">${l.name}</div><div class="text-sm text-ink/50">${cutName(l.hair.cut)} · ${textureName(l.hair.texture)} · ${colorName(l.hair.color)}</div></div>
-                    <span class="flex items-center gap-1.5 text-xs text-ink/45">${Clock({ size: 13 })}${l.date}</span>
+                  <button${attr("onClick", () => open(l))} class="history-item flex w-full items-center gap-4 p-4 text-left hover:bg-mist">
+                    ${CutPhoto({ cut: l.hair.cut, className: "size-16 shrink-0 rounded-2xl bg-lilac-soft object-cover" })}
+                    <div class="history-description flex-1"><div class="font-medium">${l.name}</div><div class="text-sm text-ink/50">${cutName(l.hair.cut)} · ${textureName(l.hair.texture)} · ${colorName(l.hair.color)}</div></div>
+                    <span class="history-date flex items-center gap-1.5 text-xs text-ink/45">${Clock({ size: 13 })}${l.date}</span>
                   </button>
                 </li>`,
               )}
