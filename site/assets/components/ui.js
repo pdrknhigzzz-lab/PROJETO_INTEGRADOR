@@ -14,7 +14,7 @@ export function Logo({ tone = "dark", size = 22 }) {
         </defs>
         <path d="M9.5 3c-3.6 8.5 3.4 11 0 26" stroke="url(#hs-g)" stroke-width="3.4" stroke-linecap="round"></path>
         <path d="M22.5 3c-3.6 8.5 3.4 11 0 26" stroke="url(#hs-g)" stroke-width="3.4" stroke-linecap="round"></path>
-        <path d="M9.5 16.5c4.4-3.4 8.6 3.4 13 0"${attr("stroke", tone === "dark" ? "#111" : "#fff")} stroke-width="3.4" stroke-linecap="round"></path>
+        <path class="logo-stroke" d="M9.5 16.5c4.4-3.4 8.6 3.4 13 0"${attr("stroke", tone === "dark" ? "#111" : "#fff")} stroke-width="3.4" stroke-linecap="round"></path>
       </svg>
       <span${attr("class", cx("font-display font-semibold tracking-[-0.03em] leading-none", tone === "dark" ? "text-ink" : "text-white"))}>
         Hair<span class="font-light text-violet"${attr("style", tone === "light" ? { color: "#B78CFF" } : {})}>style</span>

@@ -1,0 +1,120 @@
+/* Semantic surfaces keep photographs, hair colors and brand artwork unchanged. */
+:root {
+  color-scheme: light;
+  --surface: #fff;
+  --surface-raised: #fff;
+  --surface-wash: #f6f4f8;
+  --theme-hover: #1111110d;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #15121b;
+  --foreground: #f3eef8;
+  --surface: #15121b;
+  --surface-raised: #211c29;
+  --surface-wash: #1b1722;
+  --muted: #bdb3ca;
+  --secondary: #d7cfdf;
+  --border: #4b4059;
+  --control-border: #81718f;
+  --ring: #c5a3ff;
+  --theme-hover: #ffffff14;
+  --studio-ink: #f3eef8;
+  --studio-line: #4b4059;
+  --studio-wash: #1b1722;
+  --studio-purple: #c5a3ff;
+  --color-mist: #1b1722;
+  --color-lilac-soft: #30223f;
+}
+
+.theme-controls { display: flex; align-items: center; gap: .125rem; flex-shrink: 0; }
+.theme-toggle, .theme-system {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+}
+.theme-toggle:hover, .theme-system:hover { background: var(--theme-hover); }
+.theme-system[aria-pressed="true"] { color: var(--studio-purple); background: var(--color-lilac-soft); }
+.theme-system-mobile { display: none; }
+.site-header.text-white .theme-toggle:hover, .site-header.text-white .theme-system:hover { background: #ffffff1a; }
+.site-header.text-white .theme-system[aria-pressed="true"] { color: #e2d0ff; background: #ffffff1a; }
+
+/* Leave enough room for the theme controls, account and full navigation. */
+@media (min-width: 80rem) and (max-width: 89.99rem) {
+  .header-contact { display: none; }
+  .account-toggle { max-width: 10rem; }
+}
+@media (max-width: 639px) {
+  .header-actions { gap: .25rem; }
+  .header-bar { gap: .5rem; }
+  .theme-controls .theme-system { display: none; }
+  .theme-system-mobile { display: inline-flex; width: auto; gap: .5rem; margin-top: 1rem; padding: .5rem 1rem; border-radius: 2rem; font-size: .875rem; }
+}
+
+/* Map the existing exported utility classes to semantic colors. */
+[data-theme="dark"] .bg-white { background-color: var(--surface-raised); }
+[data-theme="dark"] #root > .bg-white { background-color: var(--surface); }
+[data-theme="dark"] .bg-white\/85 { background-color: #211c29eb; }
+[data-theme="dark"] :is(.bg-ink\/5, .bg-ink\/6, .bg-ink\/8) { background-color: #ffffff0f; }
+[data-theme="dark"] :is(.bg-violet\/5, .bg-violet\/10) { background-color: #b78cff1f; }
+[data-theme="dark"] .text-ink { color: var(--foreground); }
+[data-theme="dark"] :is(.text-ink\/40, .text-ink\/45, .text-ink\/50, .text-ink\/55, .text-ink\/60) { color: var(--muted); }
+[data-theme="dark"] :is(.text-ink\/65, .text-ink\/70, .text-ink\/75, .text-ink\/80) { color: var(--secondary); }
+[data-theme="dark"] :is(.text-violet, .text-violet-deep) { color: var(--studio-purple); }
+[data-theme="dark"] .bg-violet :is(.text-white\/60, .text-white\/65, .text-white\/70, .text-white\/75) { color: white; }
+[data-theme="dark"] .text-red-500 { color: #ffb5bb; }
+[data-theme="dark"] .placeholder\:text-ink\/35::placeholder { color: #b2a5bf; opacity: 1; }
+[data-theme="dark"] :is(.border-ink, .border-ink\/8, .border-ink\/10, .border-ink\/12, .border-ink\/15, .border-ink\/20, .border-ink\/25) { border-color: var(--border); }
+[data-theme="dark"] .divide-ink\/8 > :not(:last-child) { border-color: var(--border); }
+[data-theme="dark"] :is(.border-violet, .border-violet\/40) { border-color: var(--studio-purple); }
+[data-theme="dark"] .border-red-400 { border-color: #ff959f; }
+[data-theme="dark"] .logo-stroke { stroke: var(--foreground); }
+[data-theme="dark"] .ui-button.bg-ink { background: #302938; box-shadow: inset 0 0 0 1px var(--control-border); }
+[data-theme="dark"] [role="tab"][aria-selected="true"].bg-white { color: #e2ccff; background: #39264f; box-shadow: inset 0 0 0 1px #8e6db9; }
+@media (min-width: 48rem) {
+  [data-theme="dark"] .md\:border-ink\/10 { border-color: var(--border); }
+}
+@media (hover: hover) {
+  [data-theme="dark"] :is(.hover\:bg-ink\/5, .hover\:bg-mist):hover { background-color: #ffffff12; }
+  [data-theme="dark"] .hover\:text-ink:hover { color: var(--foreground); }
+  [data-theme="dark"] :is(.hover\:border-ink\/25, .hover\:border-ink\/30, .hover\:border-ink\/35, .hover\:border-ink\/40):hover { border-color: var(--control-border); }
+}
+
+/* Inputs, autofill, focus, validation and native controls. */
+[data-theme="dark"] :is(input, textarea, select) { color: var(--foreground); accent-color: #b78cff; }
+[data-theme="dark"] :is(input, textarea, select):not([type="range"]):not([type="color"]):not([type="checkbox"]):not([type="radio"]) {
+  background-color: var(--surface-raised);
+  border-color: var(--control-border);
+}
+[data-theme="dark"] :is(input, textarea, select)[aria-invalid="true"] { border-color: #ff959f; }
+[data-theme="dark"] :is(input, textarea, select):focus { border-color: var(--ring); }
+[data-theme="dark"] input:-webkit-autofill {
+  -webkit-text-fill-color: var(--foreground);
+  caret-color: var(--foreground);
+  box-shadow: 0 0 0 1000px var(--surface-raised) inset;
+}
+[data-theme="dark"] :where(button, a, input, textarea, select):focus-visible,
+[data-theme="dark"] [role="tab"]:focus-visible { outline-color: var(--ring); }
+
+/* Photographic library, simulator controls and saved looks. */
+[data-theme="dark"] :is(.catalog-card, .saved-card, .cut-option, .empty-looks, .sim-figure figcaption, .sim-controls) { background: var(--surface-raised); }
+[data-theme="dark"] .catalog-art { background: #302938; }
+[data-theme="dark"] :is(.home-steps p, .contact-aside p, .catalog-caption small, .saved-caption small, .home-partner p, .sim-figure figcaption span, .sim-summary) { color: var(--muted); }
+[data-theme="dark"] .home-steps a { border-color: var(--studio-line); }
+[data-theme="dark"] .sim-profile { color: var(--secondary); }
+[data-theme="dark"] .sim-stage { background: #302938; }
+[data-theme="dark"] .sim-view { background: #211c29f2; color: var(--secondary); }
+[data-theme="dark"] .sim-view button[aria-pressed="true"] { background: #b78cff; color: #20142f; }
+[data-theme="dark"] .sim-tabs button { color: var(--muted); }
+[data-theme="dark"] .sim-tabs button[aria-selected="true"] { color: #e2ccff; background: #39264f; }
+[data-theme="dark"] .cut-option[aria-pressed="true"] { color: var(--studio-purple); }
+[data-theme="dark"] :is(.alternate-photo, .favorite-toggle) { background: #211c29f5; color: var(--foreground); }
+[data-theme="dark"] .favorite-toggle[aria-pressed="true"] svg { fill: #c5a3ff; color: #c5a3ff; }
+/* The sketches use their original light canvas so skin and hair stay accurate. */
+[data-theme="dark"] .service-message { background: #30223f; color: #e5d3ff; border-color: #8e6db9; }
+[data-theme="dark"] .service-error { background: #3b2029; color: #ffc3c9; border-color: #b56a78; }
+[data-theme="dark"] .delete-look { color: #ffb5bb; border-color: #b56a78; }

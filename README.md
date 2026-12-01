@@ -85,6 +85,16 @@ Não envie `database/`, `tests/`, `scripts/`, `var/`, `.git/` ou credenciais de 
 
 ## Estrutura e desenvolvimento
 
+### Aparência
+
+O botão de lua/sol no cabeçalho alterna entre modo claro e escuro. A escolha é salva neste navegador, vale para todas as páginas e se sincroniza entre abas da mesma origem. No primeiro acesso, o site segue o tema do sistema. O botão de monitor volta a acompanhar o sistema; no celular, essa opção fica no menu como **Tema do sistema**.
+
+O tema é aplicado antes de carregar o aplicativo para evitar o flash claro. Fotos, cores de cabelo, formulários preenchidos e configurações do simulador são preservados. Se o navegador bloquear o armazenamento, a troca continua funcionando durante a navegação, mas pode não ser mantida após recarregar a página.
+
+Teste opcional de interface: instale Playwright (`npm install --no-save playwright` e `npx playwright install chromium`), execute `pnpm build` e depois `node tests/theme.mjs`. O teste usa respostas simuladas da API e não altera o banco. Confere os dois pontos de entrada, o build, sincronização, armazenamento bloqueado, formulários, modais e as 17 páginas em seis larguras de tela, nos dois temas.
+
+### Arquivos e prévia
+
 - `site/index.html`: entrada pública. O `index.html` da raiz também abre o aplicativo no XAMPP.
 - `site/api/index.php`: API JSON; `bootstrap.php` cuida da sessão/conexão e `functions.php` implementa as operações.
 - `site/api/config.php`: valores padrão; `config.local.php` sobrescreve os dados e fica fora do Git.
