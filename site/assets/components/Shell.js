@@ -25,12 +25,12 @@ export function Header({ route, dark }) {
     setMenu(false)
     go(r)
   }
-  return html`<header${attr("class", cx("sticky top-0 z-50 border-b backdrop-blur-xl", dark ? "border-white/8 bg-ink/80 text-white" : "border-ink/8 bg-white/85 text-ink"))}>
-      <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
+  return html`<header${attr("class", cx("site-header sticky top-0 z-50 border-b backdrop-blur-xl", dark ? "border-white/8 bg-ink/80 text-white" : "border-ink/8 bg-white/85 text-ink"))}>
+      <div class="header-bar mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
         <button${attr("onClick", () => nav("inicio"))} aria-label="Hairstyle — início">
           ${Logo({ tone: dark ? "light" : "dark", size: 21 })}
         </button>
-        <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
+        <nav class="desktop-nav items-center gap-1" aria-label="Principal">
           ${NAV.map(
             ([
               id,
@@ -40,13 +40,16 @@ export function Header({ route, dark }) {
             </button>`,
           )}
         </nav>
-        <div class="flex items-center gap-2">
+        <div class="header-actions flex items-center gap-2">
           ${
             user
               ? html`<div class="relative">
-              <button${attr("onClick", () => setMenu(!menu))} aria-label="Conta"${attr("aria-expanded", menu)} class="flex items-center gap-2 rounded-full p-1 pr-3 hover:bg-ink/5">
+              <button${attr("onClick", () => {
+                setMenu(!menu)
+                setOpen(false)
+              })} aria-label="Conta"${attr("aria-expanded", menu)} class="account-toggle flex items-center gap-2 rounded-full p-1 pr-3 hover:bg-ink/5">
                 ${Avatar({ name: user.name, size: 34 })}
-                <span class="hidden text-sm font-medium sm:block">${user.name}</span>
+                <span class="account-name hidden text-sm font-medium sm:block">${user.name}</span>
               </button>
               ${
                 menu &&
@@ -65,20 +68,26 @@ export function Header({ route, dark }) {
               ${Button({ size: "sm", onClick: () => nav("simulador"), className: "header-contact", children: html`Experimentar agora` })}
             `
           }
-          <button${attr("class", cx("grid size-10 place-items-center rounded-full lg:hidden", dark ? "hover:bg-white/10" : "hover:bg-ink/5"))} aria-label="Menu"${attr("aria-expanded", open)}${attr("onClick", () => setOpen(!open))}>
+          <button${attr("class", cx("mobile-menu-toggle size-10 place-items-center rounded-full", dark ? "hover:bg-white/10" : "hover:bg-ink/5"))} aria-label="Menu" aria-controls="mobile-navigation"${attr("aria-expanded", open)}${attr(
+            "onClick",
+            () => {
+              setOpen(!open)
+              setMenu(false)
+            },
+          )}>
             ${open ? X({ size: 20 }) : Menu({ size: 20 })}
           </button>
         </div>
       </div>
       ${
         open &&
-        html`<div${attr("class", cx("border-t px-5 pb-6 pt-3 lg:hidden", dark ? "border-white/8 bg-ink" : "border-ink/8 bg-white"))}>
+        html`<nav id="mobile-navigation" aria-label="Navegação móvel"${attr("class", cx("mobile-navigation border-t px-5 pb-6 pt-3", dark ? "border-white/8 bg-ink" : "border-ink/8 bg-white"))}>
           ${NAV.map(([id, l]) => html`<button${attr("data-key", id)}${attr("aria-current", route === id ? "page" : null)}${attr("onClick", () => nav(id))} class="block w-full border-b border-current/10 py-3.5 text-left font-display text-xl font-medium tracking-tight">${l}</button>`)}
-          <div class="mt-5 flex gap-2">
+          <div class="action-row mt-5">
             ${!user && Button({ variant: dark ? "outline-light" : "outline", className: "flex-1", onClick: () => nav("entrar"), children: html`Entrar` })}
             ${Button({ className: "flex-1", onClick: () => nav("simulador"), children: html`Experimentar agora` })}
           </div>
-        </div>`
+        </nav>`
       }
     </header>`
 }

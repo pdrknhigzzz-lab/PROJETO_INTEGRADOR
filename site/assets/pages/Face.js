@@ -16,7 +16,7 @@ export default function Face() {
           <div class="relative mx-auto aspect-[5/6] max-w-[440px]">
             ${HairSketch({ hair, id: "face", className: "face-sketch" })}
           </div>
-          <div class="relative mt-4 flex items-center justify-between text-white">
+          <div class="relative mt-4 flex flex-wrap items-center justify-between gap-3 text-white">
             <div>
               <div class="font-mono text-[11px] uppercase tracking-wider text-lilac">Proporção ilustrativa</div>
               <div class="font-display text-3xl font-semibold tracking-tight">${face.ratio}</div>

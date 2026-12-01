@@ -35,7 +35,7 @@ export default function Compare() {
     setChosen(i)
     setHair(compare[i])
   }
-  return html`<div class="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
+  return html`<div class="compare-page mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
       <div class="flex flex-wrap items-end justify-between gap-5">
         <div>
           ${Badge({ children: html`Comparação` })}
@@ -54,13 +54,13 @@ export default function Compare() {
                     ? CutPhoto({ cut: h.cut, eager: true })
                     : HairSketch({ hair: h, id: "compare-" + i })
                 }
-                <div class="absolute left-5 top-5 flex items-center gap-2">
+                <div class="absolute left-5 top-5 flex flex-wrap items-center gap-2">
                   ${Badge({ tone: "light", children: html`Visual 0${i + 1}` })}
                   ${chosen === i && Badge({ children: html`${Check({ size: 12 })}Escolhido` })}
                 </div>
               </div>
               <div class="space-y-5 bg-white p-6">
-                <dl class="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+                <dl class="compare-details grid gap-4 text-sm">
                   ${[
                     ["Corte", cutName(h.cut)],
                     ["Cor", colorName(h.color)],

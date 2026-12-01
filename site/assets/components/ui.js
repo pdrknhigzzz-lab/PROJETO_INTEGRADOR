@@ -40,11 +40,11 @@ export function Button({
     "outline-light": "border border-white/25 text-white hover:bg-white/10",
   }[variant]
   const s = {
-    sm: "h-9 px-4 text-sm",
-    md: "h-11 px-5 text-[15px]",
-    lg: "h-14 px-7 text-base",
+    sm: "ui-button-sm px-4 text-sm",
+    md: "px-5 text-[15px]",
+    lg: "ui-button-lg px-7 text-base",
   }[size]
-  return html`<button${attrs(p)}${attr("class", cx("inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all active:scale-[.98] disabled:opacity-50", v, s, className))}>
+  return html`<button${attrs(p)}${attr("class", cx("ui-button inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all active:scale-[.98] disabled:opacity-50", v, s, className))}>
       ${icon}
       ${children}
       ${iconRight}
@@ -72,7 +72,7 @@ export function Field({ label, hint, icon, error, textarea, ...p }) {
 }
 /* ---------- Chips, badges, tabs ---------- */
 export function Chip({ selected, children, onClick, dark }) {
-  return html`<button type="button"${attr("onClick", onClick)}${attr("aria-pressed", selected)}${attr("class", cx("inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm transition", selected ? "border-violet bg-violet text-white" : dark ? "border-white/15 text-white/75 hover:border-white/40" : "border-ink/12 bg-white text-ink/75 hover:border-ink/35"))}>
+  return html`<button type="button"${attr("onClick", onClick)}${attr("aria-pressed", selected)}${attr("class", cx("ui-chip inline-flex items-center gap-1.5 rounded-full border px-4 text-sm transition", selected ? "border-violet bg-violet text-white" : dark ? "border-white/15 text-white/75 hover:border-white/40" : "border-ink/12 bg-white text-ink/75 hover:border-ink/35"))}>
       ${selected && Check({ size: 14 })}
       ${children}
     </button>`
@@ -84,7 +84,7 @@ export function Badge({ children, tone = "violet" }) {
     soft: "bg-lilac-soft text-violet-deep",
     light: "bg-white/10 text-white/80 border border-white/15",
   }[tone]
-  return html`<span${attr("class", cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider", t))}>${children}</span>`
+  return html`<span${attr("class", cx("ui-badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] font-medium uppercase tracking-wider", t))}>${children}</span>`
 }
 export function Tabs({
   items,
@@ -179,9 +179,9 @@ export function Avatar({ name, size = 40, dark }) {
 }
 export function Modal({ open, onClose, title, children }) {
   if (!open) return null
-  return html`<div class="fixed inset-0 z-[100] grid place-items-center p-4" role="dialog" aria-modal="true"${attr("aria-label", title)}${attr("onClose", onClose)}>
+  return html`<div class="modal-layer fixed inset-0 z-[100] p-4" role="dialog" aria-modal="true"${attr("aria-label", title)}${attr("onClose", onClose)}>
       <div class="absolute inset-0 bg-ink/60 backdrop-blur-sm"${attr("onClick", onClose)}></div>
-      <div class="rise relative w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl">
+      <div class="modal-panel rise relative w-full max-w-md rounded-3xl bg-white p-7 shadow-2xl">
         <button${attr("onClick", onClose)} aria-label="Fechar" class="absolute right-4 top-4 grid size-9 place-items-center rounded-full hover:bg-ink/5">${X({ size: 18 })}</button>
         <h3 class="pr-8 font-display text-2xl font-semibold tracking-tight">${title}</h3>
         <div class="mt-4">${children}</div>

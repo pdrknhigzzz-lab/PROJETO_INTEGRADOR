@@ -49,7 +49,7 @@ export default function Pro() {
       <section class="mx-auto max-w-7xl px-5 py-24 md:px-8">
         ${Eyebrow({ children: html`No atendimento` })}
         <h2 class="mt-4 max-w-2xl font-display text-4xl font-semibold tracking-[-0.035em] md:text-5xl">Do que o cliente imagina ao que você executa.</h2>
-        <div class="mt-14 grid items-stretch gap-4 md:grid-cols-[1fr_auto_1fr_auto_1fr]">
+        <div class="pro-stages mt-14 grid items-stretch gap-4">
           ${Stage({
             n: "01",
             t: "Cliente imagina",
@@ -106,8 +106,8 @@ const Stage = ({
   imageAlt,
   hl,
 }) => html`<div${attr("class", `flex flex-col rounded-3xl border p-4 ${hl ? "border-violet/40 shadow-[0_24px_50px_-28px_rgba(108,59,255,.6)]" : "border-ink/10"}`)}>
-    <div class="relative aspect-[4/3] min-h-[14rem] flex-1 overflow-hidden rounded-2xl"><img${attr("src", image)}${attr("alt", imageAlt)} width="1200" height="896" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full"${attr("style", { objectFit: "cover" })}></div>
+    <div class="relative aspect-[4/3] flex-1 overflow-hidden rounded-2xl"><img${attr("src", image)}${attr("alt", imageAlt)} width="1200" height="896" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full"${attr("style", { objectFit: "cover" })}></div>
     <div class="px-2 pb-2 pt-5"><div class="font-mono text-xs text-violet">${n}</div><h3 class="font-display text-xl font-semibold tracking-tight">${t}</h3><p class="text-sm text-ink/55">${d}</p></div>
   </div>`
 const Arrow = () =>
-  html`<div class="grid place-items-center text-violet max-md:rotate-90">${ArrowRight({ size: 28, strokeWidth: 1.5 })}</div>`
+  html`<div class="pro-stage-arrow grid place-items-center text-violet">${ArrowRight({ size: 28, strokeWidth: 1.5 })}</div>`
