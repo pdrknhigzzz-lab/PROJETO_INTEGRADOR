@@ -260,15 +260,15 @@ export default function Simulator() {
         ${
           saved
             ? html`<div>
-              <p class="text-sm text-ink/60">“${name.trim()}” foi adicionado aos seus estilos salvos. ${!durable && "O navegador só permite guardar este visual até fechar ou atualizar esta página."}</p>
+              <p class="text-sm text-ink/60">“${name.trim()}” foi adicionado aos seus estilos salvos. O visual está disponível na sua conta.</p>
               <div class="mt-6 flex gap-2">
                 ${Button({ className: "flex-1", onClick: () => go("visuais"), children: html`Ver meus estilos` })}
                 ${Button({ variant: "outline", onClick: () => setSaveOpen(false), children: html`Continuar` })}
               </div>
             </div>`
-            : html`<form${attr("onSubmit", (event) => {
+            : html`<form${attr("onSubmit", async (event) => {
                 event.preventDefault()
-                setDurable(saveLook(name.trim()))
+                setDurable(await saveLook(name.trim()))
                 setSaved(true)
               })}>
               ${Field({ label: "Nome do visual", required: true, pattern: ".*\\S.*", maxLength: 80, value: name, onChange: (event) => setName(event.target.value), autoFocus: true })}

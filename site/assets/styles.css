@@ -3801,3 +3801,14 @@ main, main section, main aside, [role="tablist"], .grid > * { min-width: 0; }
 .footer-studio a:hover { color:white; }
 main figure:has(iframe) { max-width:100%; overflow:hidden; }
 @media(max-width:1159px) { .header-contact { display:none; } }
+
+/* Mensagens dos formulários e operações persistidas no servidor. */
+.service-message { position: relative; margin: 1rem auto; max-width: 70rem; padding: 1rem 3rem 1rem 1rem; border: 1px solid #b9a0ed; border-radius: 1rem; background: #f3edff; color: #332153; }
+.service-error { border-color: #e8a4a4; background: #fff1f1; color: #8c2424; }
+.service-message button { position: absolute; right: 1rem; top: .7rem; font-size: 1.4rem; }
+.service-pending { position: fixed; inset: auto 1rem 1rem; z-index: 200; margin: auto; width: fit-content; padding: 1rem 1.5rem; border-radius: 1rem; color: white; background: #332153; box-shadow: 0 8px 32px #0003; }
+.delete-look { margin: 0 .75rem .75rem; padding: .4rem .7rem; border-radius: .5rem; border: 1px solid #e4dede; font-size: .8rem; color: #922b2b; }
+
+.saved-card { display: flex; flex-direction: column; }
+.saved-card > button:first-child { height: auto; flex: 1; text-align: left; }
+.saved-card .delete-look { align-self: flex-start; }

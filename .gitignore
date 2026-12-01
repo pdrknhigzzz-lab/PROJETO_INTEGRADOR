@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 dist/
 build/
 .cache/
@@ -19,3 +19,11 @@ logs/
 # beside it.
 /.plugins/
 /.opencode-skills/
+
+# Credenciais locais e mensagens de desenvolvimento
+site/api/config.local.php
+var/*
+!var/.htaccess
+
+__pycache__/
+*.pyc

@@ -94,9 +94,9 @@ export default function Compare() {
           size: "lg",
           variant: "dark",
           icon: Bookmark({ size: 18 }),
-          onClick: () => {
+          onClick: async () => {
             setDurable(
-              saveLook(
+              await saveLook(
                 `Comparação: ${cutName(compare[0].cut)} × ${cutName(compare[1].cut)}`,
                 compare,
               ),
@@ -114,8 +114,8 @@ export default function Compare() {
         children: html`
         <p class="text-ink/60">${
           durable
-            ? "Os dois visuais estão em Visuais salvos neste navegador."
-            : "A comparação está disponível até fechar ou atualizar esta página."
+            ? "Os dois visuais estão salvos na sua conta."
+            : "A comparação está salva na sua conta."
         }</p>
         ${Button({ className: "mt-6 w-full", onClick: () => go("visuais"), children: html`Ver visuais salvos` })}
       `,
