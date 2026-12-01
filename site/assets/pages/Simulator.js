@@ -26,7 +26,6 @@ import {
 const IMAGE_BASE = "/assets/images/simulator/"
 const CUT_IMAGES = {
   curto: "curto.png",
-  medio: "medio.png",
   longo: "longo.png",
   degrade: "degrade.png",
   repicado: "repicado.png",
@@ -108,8 +107,8 @@ export default function Simulator() {
 
         ${tab === "comprimento" && html`<div>
           <p class="text-sm leading-6 text-ink/55">Selecione o comprimento desejado para registrar na sua ficha.</p>
-          <input type="range"${attr("min", 0)}${attr("max", 4)}${attr("step", 1)}${attr("value", hair.length)}${attr("onChange", (event) => set({ length: Number(event.target.value) }))} aria-label="Comprimento do cabelo" class="mt-7 w-full accent-violet">
-          <div class="mt-2 grid grid-cols-5 gap-1 text-center font-mono text-[9px] uppercase text-ink/45">${LENGTHS.map((length, index) => html`<button${attr("onClick", () => set({ length: index }))}${attr("class", cx("rounded-lg px-1 py-2", hair.length === index ? "bg-violet/10 font-bold text-violet" : "hover:bg-ink/5"))}>${length}</button>`)}</div>
+          <input type="range"${attr("min", 0)}${attr("max", 2)}${attr("step", 1)}${attr("value", hair.length)}${attr("onChange", (event) => set({ length: Number(event.target.value) }))} aria-label="Comprimento do cabelo" class="mt-7 w-full accent-violet">
+          <div class="mt-2 grid grid-cols-3 gap-1 text-center font-mono text-[9px] uppercase text-ink/45">${LENGTHS.map((length, index) => html`<button${attr("onClick", () => set({ length: index }))}${attr("class", cx("rounded-lg px-1 py-2", hair.length === index ? "bg-violet/10 font-bold text-violet" : "hover:bg-ink/5"))}>${length}</button>`)}</div>
         </div>`}
 
         ${tab === "cor" && html`<div class="space-y-6">

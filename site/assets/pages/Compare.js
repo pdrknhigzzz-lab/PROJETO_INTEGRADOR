@@ -74,7 +74,7 @@ export default function Compare() {
                   </div>
                 `,
                 })}
-                ${Row({ label: "Comprimento", children: html`<input type="range"${attr("min", 0)}${attr("max", 4)}${attr("value", h.length)}${attr("onChange", (e) => upd(i, { length: +e.target.value }))} class="w-full accent-violet" aria-label="Comprimento">` })}
+                ${Row({ label: "Comprimento", children: html`<input type="range"${attr("min", 0)}${attr("max", 2)}${attr("value", h.length)}${attr("onChange", (e) => upd(i, { length: +e.target.value }))} class="w-full accent-violet" aria-label="Comprimento">` })}
                 ${Row({ label: "Textura", children: html`${TEXTURES.map((t) => Chip({ selected: h.texture === t.id, onClick: () => upd(i, { texture: t.id }), children: html`${t.name}` }))}` })}
                 ${Button({ className: "w-full", variant: chosen === i ? "dark" : "primary", onClick: () => choose(i), children: html`Escolher este visual` })}
               </div>

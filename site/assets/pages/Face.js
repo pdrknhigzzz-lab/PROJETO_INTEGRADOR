@@ -58,7 +58,7 @@ export default function Face() {
               children: html`
               <h3 class="font-display text-lg font-semibold tracking-tight">Comprimento atual</h3>
               <div class="mt-5">
-                <input type="range"${attr("min", 0)}${attr("max", 4)}${attr("value", hair.length)}${attr("onChange", (e) => setHair({ ...hair, length: +e.target.value }))} class="w-full accent-violet" aria-label="Comprimento atual">
+                <input type="range"${attr("min", 0)}${attr("max", 2)}${attr("value", hair.length)}${attr("onChange", (e) => setHair({ ...hair, length: +e.target.value }))} class="w-full accent-violet" aria-label="Comprimento atual">
                 <div class="mt-2 text-sm font-medium">${LENGTHS[hair.length]}</div>
               </div>
             `,
