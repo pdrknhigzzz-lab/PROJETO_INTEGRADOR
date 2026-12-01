@@ -25,17 +25,17 @@ const FEATS = [
   [
     Scissors,
     "Apresentar cortes",
-    "Mostre opções no modelo 3D durante o atendimento.",
+    "Apresente referências de cortes e estilos durante a conversa com o cliente.",
   ],
   [
     Palette,
     "Testar cores",
-    "Simule coloração antes de misturar a primeira mecha.",
+    "Converse sobre possibilidades de cor e cuidados antes do procedimento.",
   ],
   [
     Box,
-    "Utilizar modelos 3D",
-    "Gire, amplie e analise cada ângulo com o cliente.",
+    "Usar referências visuais",
+    "Analise referências e alinhe as expectativas com o cliente.",
   ],
   [Save, "Salvar resultados", "Guarde o visual aprovado na ficha do cliente."],
   [
@@ -52,7 +52,7 @@ export default function Pro() {
         <div class="relative mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28">
           ${Badge({ tone: "light", children: html`${Users({ size: 12 })}Cabeleireiros · Barbeiros · Salões · Escolas` })}
           <h1 class="mt-6 max-w-4xl font-display text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">Uma nova forma de apresentar possibilidades aos seus clientes.</h1>
-          <p class="mt-6 max-w-xl text-lg text-white/65">Alinhe expectativas antes da tesoura. A Hairstyle transforma a conversa no balcão em uma decisão visual.</p>
+          <p class="mt-6 max-w-xl text-lg text-white/65">Alinhe expectativas antes da tesoura. A Hairstyle apoia a conversa entre profissional e cliente com referências e informações capilares.</p>
           ${Button({ size: "lg", className: "mt-9", iconRight: ArrowRight({ size: 18 }), onClick: () => go("contato"), children: html`Conhecer a plataforma profissional` })}
         </div>
       </section>
@@ -83,7 +83,7 @@ export default function Pro() {
           ${Stage({
             n: "03",
             t: "Profissional executa",
-            d: "Com o visual aprovado e salvo na ficha.",
+            d: "Com as escolhas conversadas e registradas pelo profissional.",
             image: STAGE_IMAGES[2],
             imageAlt:
               "Cabeleireira executando o corte escolhido com a cliente no salão",
