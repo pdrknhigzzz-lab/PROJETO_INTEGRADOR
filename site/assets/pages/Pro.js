@@ -54,13 +54,13 @@ export default function Pro() {
             hl: true,
             image: STAGE_IMAGES[1],
             imageAlt:
-              "Pessoa usando o simulador de estilos Hairstyle no computador",
+              "Cliente e profissional consultando referências de cabelo",
           })}
           ${Arrow({})}
           ${Stage({
             n: "03",
             t: "Profissional executa",
-            d: "Com o visual aprovado e salvo na ficha.",
+            d: "Com as escolhas conversadas e registradas pelo profissional.",
             image: STAGE_IMAGES[2],
             imageAlt:
               "Cabeleireira executando o corte escolhido com a cliente no salão",

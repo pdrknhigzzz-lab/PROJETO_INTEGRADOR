@@ -1,31 +1,28 @@
 import { html, attr } from "../lib/dom.js"
 import { pageValue, pageSetter } from "../lib/store.js"
-import { Menu, X, LayoutGrid, User, LogOut } from "../lib/icons.js"
-import { Avatar, Button, Logo, cx } from "./ui.js"
-import { go, appState } from "../lib/store.js"
+import { Menu, X } from "../lib/icons.js"
+import { Button, Logo, cx } from "./ui.js"
+import { go } from "../lib/store.js"
+
 const NAV = [
   ["inicio", "Início"],
-  ["simulador", "Simulador"],
   ["estilos", "Estilos"],
   ["cuidados", "Cuidados"],
   ["profissionais", "Para profissionais"],
   ["sobre", "Sobre"],
   ["contato", "Contato"],
 ]
+
 export function Header({ route, dark }) {
   const open = pageValue("open", false)
   const setOpen = pageSetter("open")
-  const menu = pageValue("menu", false)
-  const setMenu = pageSetter("menu")
-  const { user, logout } = appState()
   const nav = (r) => {
     setOpen(false)
-    setMenu(false)
     go(r)
   }
   return html`<header${attr("class", cx("sticky top-0 z-50 border-b backdrop-blur-xl", dark ? "border-white/8 bg-ink/80 text-white" : "border-ink/8 bg-white/85 text-ink"))}>
       <div class="mx-auto flex h-[68px] max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
-        <button${attr("onClick", () => nav(user ? "dashboard" : "inicio"))} aria-label="Hairstyle — início">
+        <button${attr("onClick", () => nav("inicio"))} aria-label="Hairstyle — início">
           ${Logo({ tone: dark ? "light" : "dark", size: 21 })}
         </button>
         <nav class="hidden items-center gap-1 lg:flex" aria-label="Principal">
@@ -80,10 +77,10 @@ export function Header({ route, dark }) {
       }
     </header>`
 }
+
 export function Footer() {
   const links = [
     ["inicio", "Início"],
-    ["simulador", "Simulador"],
     ["estilos", "Estilos"],
     ["cuidados", "Cuidados"],
     ["profissionais", "Profissionais"],
@@ -99,7 +96,7 @@ export function Footer() {
         <div>
           <div class="font-mono text-xs uppercase tracking-[0.18em] text-lilac">Navegação</div>
           <ul class="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-[15px] text-white/70">
-            ${links.map(([id, l]) => html`<li${attr("data-key", id)}><button${attr("onClick", () => go(id))} class="hover:text-white">${l}</button></li>`)}
+            ${links.map(([id, label]) => html`<li${attr("data-key", id)}><button${attr("onClick", () => go(id))} class="hover:text-white">${label}</button></li>`)}
           </ul>
         </div>
         <div>

@@ -2,8 +2,6 @@ import { html, attr, renderInto, resetActions, runAction } from "./lib/dom.js"
 import { resetPage } from "./lib/store.js"
 import { Footer, Header } from "./components/Shell.js"
 import Landing from "./pages/Landing.js"
-import Simulator from "./pages/Simulator.js"
-import Face from "./pages/Face.js"
 import Explore from "./pages/Explore.js"
 import Care from "./pages/Care.js"
 import Profile from "./pages/Profile.js"
@@ -19,8 +17,6 @@ import About from "./pages/About.js"
 const root = document.getElementById("root")
 const pages = {
   inicio: Landing,
-  simulador: Simulator,
-  rosto: Face,
   estilos: Explore,
   cuidados: Care,
   visuais: Looks,
