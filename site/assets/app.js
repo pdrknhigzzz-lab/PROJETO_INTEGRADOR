@@ -15,6 +15,7 @@ import Pro from "./pages/Pro.js"
 import Contact from "./pages/Contact.js"
 import Compare from "./pages/Compare.js"
 import About from "./pages/About.js"
+import { isDarkTheme } from "./lib/theme.js"
 
 const root = document.getElementById("root")
 const pages = {
@@ -90,7 +91,7 @@ function render() {
     html`
     <div class="min-h-screen bg-white">
       <button class="skip-content"${attr("onClick", () => root.querySelector("main")?.focus())}>Pular para o conteúdo</button>
-      ${Header({ route, dark: route === "inicio" || route === "profissionais" })}
+      ${Header({ route, dark: isDarkTheme() || route === "inicio" || route === "profissionais" })}
       <main tabindex="-1"${attr("aria-busy", state.busy || !state.ready)}>
         ${
           state.error &&
@@ -216,5 +217,6 @@ window.addEventListener("hashchange", () => {
   appState().notice = ""
   render()
 })
+window.addEventListener("hairstyle:themechange", render)
 render()
 appState().initialize().then(render)

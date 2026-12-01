@@ -6,9 +6,24 @@
     <meta name="hairstyle-api" content="./site/api/index.php" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      // Apply before styles load to avoid a light flash on dark visits.
+      (() => {
+        let saved
+        try { saved = localStorage.getItem("hairstyle-theme") } catch {}
+        const theme = saved === "light" || saved === "dark"
+          ? saved : window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        document.documentElement.dataset.theme = theme
+        document.documentElement.style.colorScheme = theme
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#15121b" : "#ffffff"
+      })()
+    </script>
     <title>Hairstyle — Consultoria Capilar</title>
     <meta name="description" content="Explore referências de cortes e cuidados, experimente combinações no simulador 2D e compare seus visuais." />
     <link rel="stylesheet" href="./site/assets/styles.css" />
+    <link rel="stylesheet" href="./site/assets/theme.css" />
     <!-- figma:head-end -->
   </head>
   <body>
