@@ -13,7 +13,9 @@ Site desenvolvido em HTML, CSS e JavaScript, com navegação por páginas e cont
 
 ## Como executar
 
-O aplicativo está em `site/`. Instale as dependências com `npm install` e execute o projeto conforme os scripts disponíveis em `package.json`.
+No VS Code, abra a pasta do projeto e clique com o botão direito em `index.html`, na raiz, depois em **Open with Live Server**. O endereço inicial do Live Server também abre o aplicativo. A entrada em `site/index.html` continua disponível.
+
+Para usar Vite, execute `npm install` e `npm run dev`.
 
 ## Observações
 

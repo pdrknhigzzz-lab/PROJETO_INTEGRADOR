@@ -1,12 +1,13 @@
 import { html, attr } from "../lib/dom.js"
 import { pageValue, pageSetter } from "../lib/store.js"
-import { Menu, X } from "../lib/icons.js"
-import { Button, Logo, cx } from "./ui.js"
-import { go } from "../lib/store.js"
+import { Menu, X, LayoutGrid, User, LogOut } from "../lib/icons.js"
+import { Avatar, Button, Logo, cx } from "./ui.js"
+import { go, appState } from "../lib/store.js"
 
 const NAV = [
   ["inicio", "Início"],
   ["estilos", "Estilos"],
+  ["simulador", "Simulador"],
   ["cuidados", "Cuidados"],
   ["profissionais", "Para profissionais"],
   ["sobre", "Sobre"],
@@ -16,8 +17,12 @@ const NAV = [
 export function Header({ route, dark }) {
   const open = pageValue("open", false)
   const setOpen = pageSetter("open")
+  const menu = pageValue("menu", false)
+  const setMenu = pageSetter("menu")
+  const { user, logout } = appState()
   const nav = (r) => {
     setOpen(false)
+    setMenu(false)
     go(r)
   }
   return html`<header${attr("class", cx("sticky top-0 z-50 border-b backdrop-blur-xl", dark ? "border-white/8 bg-ink/80 text-white" : "border-ink/8 bg-white/85 text-ink"))}>
