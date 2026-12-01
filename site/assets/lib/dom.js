@@ -124,6 +124,8 @@ function updateChildren(parent, incoming) {
     ) {
       if (current.data !== next.data) current.data = next.data
     } else {
+      // Atualize o valor digitado apenas quando o modelo realmente mudar.
+      const previousValue = current.getAttribute("value")
       for (const attribute of [...current.attributes]) {
         if (
           !next.hasAttribute(attribute.name) &&
@@ -141,6 +143,7 @@ function updateChildren(parent, incoming) {
       if (
         current instanceof HTMLInputElement &&
         next.hasAttribute("value") &&
+        previousValue !== next.getAttribute("value") &&
         current.value !== next.value
       ) {
         current.value = next.value
