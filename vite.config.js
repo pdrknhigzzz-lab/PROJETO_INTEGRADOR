@@ -1,4 +1,5 @@
 import { defineConfig } from "vite"
+import { cpSync } from "node:fs"
 
 import siteConfiguration from "./.figma/make/site.json"
 
@@ -21,8 +22,20 @@ export default defineConfig(({ mode }) => {
     plugins: [
       figmaSiteConfiguration(siteConfiguration),
       figmaErrorOverlayReplay(),
+      {
+        name: "hairstyle-php-api",
+        closeBundle() {
+          cpSync("site/api", "dist/api", {
+            recursive: true,
+            filter: (source) => !source.endsWith("/config.local.php"),
+          })
+        },
+      },
     ],
     server: {
+      proxy: process.env.PHP_API_URL
+        ? { "/api": { target: process.env.PHP_API_URL } }
+        : undefined,
       host: process.env.FIGMA_DEV_SERVER_HOST || "0.0.0.0",
       port: parseInt(process.env.PORT || "8443"),
       strictPort: true,

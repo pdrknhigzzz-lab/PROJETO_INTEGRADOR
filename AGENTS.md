@@ -1,6 +1,6 @@
 # Hairstyle
 
-HTML, CSS, and native JavaScript application. The deployable site lives in `site/`; it needs no build step.
+HTML, CSS, native JavaScript and PHP/MySQL application. The deployable site lives in `site/`; it needs no build step.
 
 ## Development Server
 
@@ -14,7 +14,9 @@ A Vite development server is **already running** on `$PORT` (default 8443) in Fi
 - `site/index.html` - Shared document shell; loads the app and styles
 - `site/assets/app.js` - Browser routing, application rendering, and event delegation
 - `site/assets/pages/` and `site/assets/components/` - Page and component HTML templates
-- `site/assets/lib/` - State, rendering, catalog data, icons, and native WebGL
+- `site/api/` - PHP JSON API, sessions, validation, database integration and local configuration
+- `database/hairstyle.sql` - Six-table schema for a new MySQL/MariaDB database
+- `site/assets/lib/` - State, HTTP client, rendering, catalog data, and icons
 - `site/assets/styles.css` - Standalone CSS, including utilities exported from the original stylesheet
 - `package.json` and `vite.config.js` - Figma Make preview and formatting tools, not deployment requirements
 - `.mise.toml` - Toolchain versions for Node.js and pnpm

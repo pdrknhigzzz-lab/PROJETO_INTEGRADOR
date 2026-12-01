@@ -1,5 +1,5 @@
 import { html, attr, renderInto, resetActions, runAction } from "./lib/dom.js"
-import { resetPage } from "./lib/store.js"
+import { resetPage, appState, go } from "./lib/store.js"
 import { Footer, Header } from "./components/Shell.js"
 import Landing from "./pages/Landing.js"
 import Simulator from "./pages/Simulator.js"
@@ -28,6 +28,7 @@ const pages = {
   entrar: () => Auth({ mode: "entrar" }),
   cadastro: () => Auth({ mode: "cadastro" }),
   recuperar: () => Auth({ mode: "recuperar" }),
+  redefinir: () => Auth({ mode: "redefinir" }),
   dashboard: Dashboard,
   sistema: System,
   profissionais: Pro,
@@ -45,6 +46,7 @@ const titles = {
   entrar: "Entrar",
   cadastro: "Cadastro",
   recuperar: "Recuperar senha",
+  redefinir: "Redefinir senha",
   dashboard: "Painel",
   sistema: "Sistema de design",
   cuidados: "Cuidados",
@@ -73,6 +75,15 @@ function render() {
     document.title = titles[route] + " · Hairstyle"
   }
 
+  const state = appState()
+  if (
+    state.ready &&
+    !state.user &&
+    ["perfil", "visuais", "dashboard"].includes(route)
+  ) {
+    go("entrar?proxima=" + encodeURIComponent(route))
+    return
+  }
   resetActions()
   renderInto(
     root,
@@ -80,8 +91,33 @@ function render() {
     <div class="min-h-screen bg-white">
       <button class="skip-content"${attr("onClick", () => root.querySelector("main")?.focus())}>Pular para o conteúdo</button>
       ${Header({ route, dark: route === "inicio" || route === "profissionais" })}
-      <main tabindex="-1">${pages[route]()}</main>
-      ${!["simulador", "entrar", "cadastro", "recuperar"].includes(route) && Footer()}
+      <main tabindex="-1"${attr("aria-busy", state.busy || !state.ready)}>
+        ${
+          state.error &&
+          html`<div data-key="service-error" class="service-message service-error" role="alert">${state.error}<button type="button" aria-label="Fechar mensagem"${attr(
+            "onClick",
+            () => {
+              state.error = ""
+            },
+          )}>×</button></div>`
+        }
+        ${
+          state.notice &&
+          html`<div data-key="service-notice" class="service-message" role="status">${state.notice}<button type="button" aria-label="Fechar mensagem"${attr(
+            "onClick",
+            () => {
+              state.notice = ""
+            },
+          )}>×</button></div>`
+        }
+        <div data-key="page-content">${
+          state.ready
+            ? pages[route]()
+            : html`<p class="service-message" role="status">Carregando sua sessão…</p>`
+        }</div>
+      </main>
+      ${state.busy && html`<div class="service-pending" role="status">Aguarde, salvando informações…</div>`}
+      ${!["simulador", "entrar", "cadastro", "recuperar", "redefinir"].includes(route) && Footer()}
     </div>
   `,
     changed,
@@ -105,13 +141,38 @@ function render() {
 }
 
 for (const type of ["click", "input", "submit"]) {
-  root.addEventListener(type, (event) => {
+  root.addEventListener(type, async (event) => {
+    if (appState().busy) {
+      event.preventDefault()
+      return
+    }
     const target = event.target.closest(`[data-action-${type}]`)
-    if (runAction(target, type, event)) render()
+    try {
+      const result = runAction(target, type, event)
+      if (!result) return
+      if (result && typeof result.then === "function") {
+        appState().busy = true
+        appState().error = ""
+        appState().notice = ""
+        render()
+        await result
+      }
+    } catch (error) {
+      if (error.status === 401 && appState().user) appState().clearSession()
+      appState().error =
+        error.message || "Não foi possível concluir a operação."
+    } finally {
+      appState().busy = false
+      render()
+    }
   })
 }
 
 document.addEventListener("keydown", (event) => {
+  if (appState().busy) {
+    event.preventDefault()
+    return
+  }
   const activeTab = event.target.closest('[role="tab"]')
   if (
     activeTab &&
@@ -150,5 +211,10 @@ document.addEventListener("keydown", (event) => {
   }
 })
 
-window.addEventListener("hashchange", render)
+window.addEventListener("hashchange", () => {
+  appState().error = ""
+  appState().notice = ""
+  render()
+})
 render()
+appState().initialize().then(render)

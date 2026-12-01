@@ -1,3 +1,4 @@
+import { DeleteLookButton, DeleteLookDialog } from "../components/LookDelete.js"
 import { html, attr } from "../lib/dom.js"
 import { appState, go, pageValue, pageSetter } from "../lib/store.js"
 import { colorName, cutName, textureName } from "../lib/data.js"
@@ -20,7 +21,7 @@ export default function Looks() {
     }
   }
   return html`<div class="catalog-page">
-    ${PageHead({ eyebrow: "Meu estúdio", title: "Visuais salvos", sub: "Reabra as fichas e comparações guardadas neste navegador." })}
+    ${PageHead({ eyebrow: "Meu estúdio", title: "Visuais salvos", sub: "Reabra as fichas e comparações guardadas na sua conta." })}
     <div class="catalog-body">
       ${Tabs({
         items: [
@@ -42,6 +43,7 @@ export default function Looks() {
           <span class="saved-caption"><strong>${look.name}</strong><small>${cutName(look.hair.cut)} · ${colorName(look.hair.color)} · ${textureName(look.hair.texture)}</small><small>${look.date}</small></span>
         </button>
         <button class="favorite-toggle"${attr("aria-label", "Favorito: " + look.name)}${attr("aria-pressed", look.favorite)}${attr("onClick", () => toggleFavorite(look.id))}>${Heart({ size: 18 })}</button>
+        ${DeleteLookButton({ look })}
       </article>`,
             )}</div>`
           : html`<div class="empty-looks"><p>${
@@ -50,5 +52,5 @@ export default function Looks() {
                 : "Marque o coração de um visual salvo para encontrá-lo aqui."
             }</p><a href="#/simulador" class="home-text-link">Abrir simulador →</a></div>`
       }
-    </div></div>`
+    </div>${DeleteLookDialog()}</div>`
 }

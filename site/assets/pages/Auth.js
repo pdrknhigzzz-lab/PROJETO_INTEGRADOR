@@ -1,3 +1,4 @@
+import { api } from "../lib/api.js"
 import { html, attr } from "../lib/dom.js"
 import {
   Mail,
@@ -25,23 +26,36 @@ export default function Auth({ mode }) {
     )
   }
   const checkPasswords = (e) => setMismatch(passwordsDiffer(e.target.form))
-  const submit = (e) => {
+  const reset = mode === "redefinir"
+  const params = new URLSearchParams(location.hash.split("?")[1] || "")
+  const submit = async (e) => {
     e.preventDefault()
     const form = e.target
-    const email = form.elements.namedItem("email").value
+    const data = Object.fromEntries(new FormData(form))
     if (mode === "recuperar") {
-      setRecoveryEmail(email)
+      const reply = await api("forgot", data)
+      setRecoveryEmail(
+        reply.localDelivery
+          ? "As instruções de teste ficam na pasta var/emails do projeto, se a conta existir."
+          : "Se este e-mail estiver cadastrado, você receberá o link de recuperação.",
+      )
       setSent(true)
       return
     }
-    if (mode === "cadastro" && passwordsDiffer(form)) {
+    if ((mode === "cadastro" || reset) && passwordsDiffer(form)) {
       setMismatch(true)
       form.elements.namedItem("confirm").focus()
       return
     }
-    const name = form.elements.namedItem("name")?.value.trim().split(/\s+/)[0]
-    login(name || email.split("@")[0], email)
-    go("dashboard")
+    if (reset) {
+      await api("reset", { ...data, token: params.get("token") || "" })
+      appState().clearSession()
+      setSent(true)
+      return
+    }
+    await login(data, mode === "cadastro")
+    const next = params.get("proxima")
+    go(["perfil", "visuais", "dashboard"].includes(next) ? next : "dashboard")
   }
   return html`<div class="grid min-h-[calc(100vh-68px)] lg:grid-cols-2">
       <div class="flex items-center justify-center px-5 py-14">
@@ -55,8 +69,12 @@ export default function Auth({ mode }) {
                 : mode === "cadastro"
                   ? "Crie sua conta."
                   : sent
-                    ? "Solicitação simulada."
-                    : "Recuperar senha."
+                    ? reset
+                      ? "Senha redefinida."
+                      : "Confira as instruções."
+                    : reset
+                      ? "Defina sua nova senha."
+                      : "Recuperar senha."
             }
           </h1>
           <p class="mt-3 text-ink/60">
@@ -66,18 +84,22 @@ export default function Auth({ mode }) {
                 : mode === "cadastro"
                   ? "Leva menos de um minuto. Seu cabelo agradece."
                   : sent
-                    ? `Nenhum e-mail foi enviado para ${recoveryEmail}.`
-                    : "Informe seu e-mail para testar o fluxo de recuperação de senha."
+                    ? reset
+                      ? "Sua senha foi alterada. Entre usando a nova senha."
+                      : recoveryEmail
+                    : reset
+                      ? "Escolha uma senha com pelo menos 8 caracteres."
+                      : "Informe seu e-mail para receber o link de recuperação de senha."
             }
           </p>
 
           ${
             !sent &&
             html`<div class="mt-8 space-y-4">
-              ${mode === "cadastro" && Field({ label: "Nome", name: "name", autocomplete: "name", icon: User({}), placeholder: "Como devemos te chamar?", required: true })}
-              ${Field({ label: "E-mail", name: "email", autocomplete: "email", type: "email", icon: Mail({}), placeholder: "voce@email.com", required: true })}
-              ${mode !== "recuperar" && Field({ label: "Senha", name: "password", autocomplete: mode === "cadastro" ? "new-password" : "current-password", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: mode === "cadastro" ? checkPasswords : undefined, required: true, minLength: 6, hint: mode === "cadastro" ? "Mínimo de 6 caracteres." : undefined })}
-              ${mode === "cadastro" && Field({ label: "Confirmar senha", name: "confirm", autocomplete: "new-password", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: checkPasswords, required: true, "aria-invalid": mismatch, error: mismatch ? "As senhas não coincidem." : undefined })}
+              ${mode === "cadastro" && Field({ label: "Nome", name: "name", autocomplete: "name", icon: User({}), placeholder: "Como devemos te chamar?", required: true, minLength: 2, maxLength: 100 })}
+              ${!reset && Field({ label: "E-mail", name: "email", autocomplete: "email", type: "email", icon: Mail({}), placeholder: "voce@email.com", required: true })}
+              ${mode !== "recuperar" && Field({ label: "Senha", name: "password", autocomplete: mode === "cadastro" || reset ? "new-password" : "current-password", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: mode === "cadastro" || reset ? checkPasswords : undefined, required: true, minLength: mode === "entrar" ? 1 : 8, maxLength: 72, hint: mode === "cadastro" || reset ? "Mínimo de 8 caracteres (máximo de 72 bytes)." : undefined })}
+              ${(mode === "cadastro" || reset) && Field({ label: "Confirmar senha", name: "confirm", autocomplete: "new-password", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: checkPasswords, required: true, "aria-invalid": mismatch, error: mismatch ? "As senhas não coincidem." : undefined })}
             </div>`
           }
 
@@ -101,12 +123,14 @@ export default function Auth({ mode }) {
                       ? "Entrar"
                       : mode === "cadastro"
                         ? "Criar conta"
-                        : "Enviar link"
+                        : reset
+                          ? "Salvar nova senha"
+                          : "Enviar link"
                   }`,
                 })
           }
 
-          ${mode !== "recuperar" && html`<p class="mt-4 flex items-center gap-2 text-xs text-ink/50">${ShieldCheck({ size: 15, className: "text-violet" })}Modo demonstração. Não use uma senha real.</p>`}
+          ${mode !== "recuperar" && html`<p class="mt-4 flex items-center gap-2 text-xs text-ink/50">${ShieldCheck({ size: 15, className: "text-violet" })}Sua senha é protegida antes de ser armazenada.</p>`}
 
           <p class="mt-8 text-sm text-ink/60">
             ${
@@ -119,7 +143,7 @@ export default function Auth({ mode }) {
       </div>
 
       <div class="relative hidden overflow-hidden bg-ink lg:block">
-        <img${attr("src",loginImage)} alt="" width="1000" height="1250" decoding="async" class="auth-photo">
+        <img${attr("src", loginImage)} alt="" width="1000" height="1250" decoding="async" class="auth-photo">
         <div class="auth-shade"></div>
         <div class="absolute inset-x-12 bottom-12 text-white">
           <p class="font-display text-3xl font-semibold leading-tight tracking-tight">Teste antes de transformar.</p>

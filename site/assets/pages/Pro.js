@@ -17,9 +17,21 @@ const STAGE_IMAGES = [
   new URL("../images/pag-para-profissionais-card3.webp", import.meta.url).href,
 ]
 const FEATS = [
-  [Scissors, "Apresentar cortes", "Mostre as fotos de referência e converse sobre o acabamento desejado."],
-  [Palette, "Experimentar cores", "Explore a paleta de tons naturais e a cor personalizada no esboço 2D."],
-  [Save, "Guardar referências", "Salve a combinação escolhida para consultar neste navegador."],
+  [
+    Scissors,
+    "Apresentar cortes",
+    "Mostre as fotos de referência e converse sobre o acabamento desejado.",
+  ],
+  [
+    Palette,
+    "Experimentar cores",
+    "Explore a paleta de tons naturais e a cor personalizada no esboço 2D.",
+  ],
+  [
+    Save,
+    "Guardar referências",
+    "Salve a combinação escolhida para consultar na sua conta.",
+  ],
 ]
 export default function Pro() {
   return html`<div>

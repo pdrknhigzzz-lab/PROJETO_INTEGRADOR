@@ -1,119 +1,114 @@
-import {
-  CUTS,
-  DEFAULT_HAIR,
-  FACES,
-  LENGTHS,
-  SEED_LOOKS,
-  STYLES,
-  TEXTURES,
-} from "./data.js"
+import { DEFAULT_HAIR, SEED_LOOKS } from "./data.js"
+import { api } from "./api.js"
 
 const page = new Map()
-const guestProfile = { name: "Visitante", email: "", prefs: [] }
-let collection = "visitante"
-const hasId = (items, id) => items.some((item) => item.id === id)
-function validHair(hair) {
-  return (
-    hair &&
-    hasId(CUTS, hair.cut) &&
-    hasId(TEXTURES, hair.texture) &&
-    hasId(STYLES, hair.style) &&
-    hasId(FACES, hair.face) &&
-    /^#[0-9a-f]{6}$/i.test(hair.color) &&
-    Number.isInteger(hair.length) &&
-    hair.length >= 0 &&
-    hair.length < LENGTHS.length
-  )
-}
-
-function storageKey() {
-  return "hairstyle:looks:v1:" + collection
-}
-function loadLooks() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey()))
-    if (Array.isArray(saved))
-      return saved.filter(
-        (l) =>
-          l &&
-          typeof l.id === "string" &&
-          typeof l.name === "string" &&
-          validHair(l.hair) &&
-          (!l.pair ||
-            (Array.isArray(l.pair) &&
-              l.pair.length === 2 &&
-              l.pair.every(validHair))),
-      )
-  } catch {
-    /* Storage can be disabled by the browser. */
-  }
-  return []
-}
-function storeLooks() {
-  try {
-    localStorage.setItem(storageKey(), JSON.stringify(app.looks))
-    return true
-  } catch {
-    return false
+const guestProfile = () => ({
+  name: "Visitante",
+  email: "",
+  prefs: [],
+  face: "oval",
+  texture: "ondulado",
+  length: 2,
+})
+const formatLooks = (looks) =>
+  looks.map((look) => ({
+    ...look,
+    date: new Intl.DateTimeFormat("pt-BR", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }).format(new Date(look.createdAt)),
+  }))
+function applySession(data, restoreHair = false) {
+  app.user = data.user
+  app.profile = data.profile ?? guestProfile()
+  app.looks = formatLooks(data.looks ?? [])
+  if (restoreHair && data.profile) {
+    app.hair = {
+      ...DEFAULT_HAIR,
+      face: data.profile.face,
+      texture: data.profile.texture,
+      length: data.profile.length,
+    }
+    app.compare = [{ ...app.hair }, { ...SEED_LOOKS[1].hair }]
   }
 }
-
+function authenticated() {
+  if (!app.user) {
+    go("entrar")
+    throw new Error("Entre na sua conta para salvar seus dados.")
+  }
+}
 const app = {
+  ready: false,
+  busy: false,
+  error: "",
+  notice: "",
   user: null,
-  profile: guestProfile,
+  profile: guestProfile(),
   hair: { ...DEFAULT_HAIR },
   looks: [],
   compare: [{ ...DEFAULT_HAIR }, { ...SEED_LOOKS[1].hair }],
-  login: (name, email) => {
-    collection = email.trim().toLowerCase()
-    app.user = { name, email, prefs: [] }
-    app.profile = app.user
-    app.looks = loadLooks()
+  async initialize() {
+    try {
+      applySession(await api("session"), true)
+    } catch (error) {
+      app.error = error.message
+    } finally {
+      app.ready = true
+    }
   },
-  logout: () => {
-    collection = "visitante"
-    app.user = null
-    app.profile = guestProfile
-    app.looks = loadLooks()
+  async login(data, register = false) {
+    applySession(await api(register ? "register" : "login", data), true)
   },
-  updateProfile: (values) => {
-    Object.assign(app.profile, values)
+  async logout() {
+    applySession(await api("logout", {}))
+    app.hair = { ...DEFAULT_HAIR }
+    app.compare = [{ ...DEFAULT_HAIR }, { ...SEED_LOOKS[1].hair }]
+    page.clear()
   },
-  setHair: (value) => {
+  async updateProfile(values) {
+    authenticated()
+    applySession(await api("profile", { ...app.profile, ...values }))
+    app.notice = "Perfil salvo com sucesso."
+  },
+  async changePassword(values) {
+    authenticated()
+    applySession(await api("password", values))
+    app.notice = "Senha alterada com sucesso."
+  },
+  setHair(value) {
     app.hair = typeof value === "function" ? value(app.hair) : value
   },
-  setCompare: (value) => {
+  setCompare(value) {
     app.compare = value
   },
-  toggleFavorite: (id) => {
-    app.looks = app.looks.map((look) =>
-      look.id === id ? { ...look, favorite: !look.favorite } : look,
-    )
-    storeLooks()
+  async toggleFavorite(id) {
+    authenticated()
+    const look = app.looks.find((item) => item.id === id)
+    if (!look) return
+    const data = await api("favorite", { id, favorite: !look.favorite })
+    app.looks = formatLooks(data.looks)
   },
-  saveLook: (name, pair) => {
-    const hair = pair ? pair[0] : app.hair
-    app.looks = [
-      {
-        id:
-          globalThis.crypto?.randomUUID?.() ??
-          Date.now() + "-" + Math.random().toString(36).slice(2),
-        name,
-        date: new Intl.DateTimeFormat("pt-BR", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        }).format(new Date()),
-        hair: { ...hair },
-        ...(pair && { pair: pair.map((value) => ({ ...value })) }),
-        favorite: false,
-      },
-      ...app.looks,
-    ]
-    return storeLooks()
+  async deleteLook(id) {
+    authenticated()
+    const data = await api("delete-look", { id })
+    app.looks = formatLooks(data.looks)
+    app.notice = "Visual excluído."
+  },
+  async saveLook(name, pair) {
+    authenticated()
+    const data = await api("create-look", { name, items: pair ?? [app.hair] })
+    app.looks = formatLooks(data.looks)
+    return true
+  },
+  clearSession() {
+    applySession({ user: null, looks: [] })
+    app.hair = { ...DEFAULT_HAIR }
+    app.compare = [{ ...DEFAULT_HAIR }, { ...SEED_LOOKS[1].hair }]
+    page.clear()
   },
 }
-app.looks = loadLooks()
 
 export const appState = () => app
 export const resetPage = () => page.clear()
@@ -124,7 +119,6 @@ export function pageValue(key, initial) {
 export const pageSetter = (key) => (value) => {
   page.set(key, typeof value === "function" ? value(page.get(key)) : value)
 }
-
 export function go(route) {
   window.location.hash = "/" + route
   window.scrollTo({ top: 0 })

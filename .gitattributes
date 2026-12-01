@@ -149,3 +149,6 @@
 site/assets/images/simulator/*.webp -filter -diff -merge -text
 site/assets/images/consulta-capilar.webp -filter -diff -merge -text
 site/assets/images/salao.webp -filter -diff -merge -text
+
+# Publicação PHP: todas as imagens do site ficam disponíveis sem Git LFS.
+site/assets/images/** -filter -diff -merge -text
