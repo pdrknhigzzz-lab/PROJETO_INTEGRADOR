@@ -7,18 +7,81 @@ export const DEFAULT_HAIR = {
   face: "oval",
 }
 export const CUTS = [
-  { id: "curto", name: "Curto", desc: "Prático e leve", length: 0 },
-  { id: "longo", name: "Longo", desc: "Até os ombros", length: 2 },
-  { id: "degrade", name: "Degradê", desc: "Laterais suaves", length: 0 },
-  { id: "repicado", name: "Repicado", desc: "Camadas em movimento", length: 2 },
-  { id: "classico", name: "Clássico", desc: "Atemporal e limpo", length: 0 },
+  {
+    photo: new URL("../images/simulator/curto.webp", import.meta.url).href,
+    alt: "Corte curto com topo texturizado e laterais baixas",
+    id: "curto",
+    name: "Curto",
+    desc: "Prático e leve",
+    length: 0,
+  },
+  {
+    photo: new URL("../images/simulator/longo.webp", import.meta.url).href,
+    alt: "Cabelo longo e solto até os ombros",
+    id: "longo",
+    name: "Longo",
+    desc: "Até os ombros",
+    length: 2,
+  },
+  {
+    photo: new URL("../images/simulator/degrade.webp", import.meta.url).href,
+    alt: "Degradê nas laterais com topo texturizado",
+    id: "degrade",
+    name: "Degradê",
+    desc: "Laterais suaves",
+    length: 0,
+  },
+  {
+    photo: new URL("../images/simulator/repicado.webp", import.meta.url).href,
+    alt: "Corte shag repicado com franja e camadas",
+    id: "repicado",
+    name: "Repicado",
+    desc: "Camadas em movimento",
+    length: 2,
+  },
+  {
+    photo: new URL("../images/simulator/classico.webp", import.meta.url).href,
+    alt: "Corte clássico penteado com risca lateral",
+    id: "classico",
+    name: "Clássico",
+    desc: "Atemporal e limpo",
+    length: 0,
+  },
 ]
 export const LENGTHS = ["Curto", "Médio", "Longo"]
+export const LENGTH_PHOTOS = [
+  CUTS.find((c) => c.id === "curto"),
+  {
+    photo: new URL("../images/simulator/medio.webp", import.meta.url).href,
+    alt: "Corte médio, com ondas na altura do queixo",
+  },
+  CUTS.find((c) => c.id === "longo"),
+]
 export const COLORS = [
   { name: "Preto", hex: "#1a1416", group: "Naturais" },
-  { name: "Castanho", hex: "#4a2c20", group: "Naturais" },
-  { name: "Castanho claro", hex: "#8a5a3a", group: "Naturais" },
-  { name: "Loiro", hex: "#d9b36c", group: "Naturais" },
+  {
+    photo: new URL("../images/simulator/tom-castanho.webp", import.meta.url)
+      .href,
+    alt: "Cabelo castanho escuro em camadas",
+    name: "Castanho",
+    hex: "#4a2c20",
+    group: "Naturais",
+  },
+  {
+    photo: new URL("../images/simulator/tom-iluminado.webp", import.meta.url)
+      .href,
+    alt: "Castanho com mechas claras em volta do rosto",
+    name: "Castanho claro",
+    hex: "#8a5a3a",
+    group: "Naturais",
+  },
+  {
+    photo: new URL("../images/simulator/tom-loiro.webp", import.meta.url).href,
+    alt: "Cabelo loiro com raiz mais escura",
+    name: "Loiro",
+    hex: "#d9b36c",
+    group: "Naturais",
+  },
   { name: "Platinado", hex: "#e7e0d2", group: "Naturais" },
   { name: "Ruivo", hex: "#a8431f", group: "Naturais" },
 ]
@@ -93,7 +156,7 @@ export const SEED_LOOKS = [
   },
   {
     id: "c",
-    name: "Cachos violeta",
+    name: "Cachos castanhos",
     date: "Há 3 dias",
     hair: {
       cut: "longo",
@@ -147,6 +210,7 @@ export const SEED_LOOKS = [
 export const PRODUCTS = [
   {
     id: 1,
+    image: new URL("../images/shampoo.webp", import.meta.url).href,
     name: "Shampoo Equilíbrio",
     cat: "Limpeza",
     desc: "Limpeza suave que respeita a oleosidade natural.",
@@ -170,6 +234,7 @@ export const PRODUCTS = [
   },
   {
     id: 3,
+    image: new URL("../images/leave-in.webp", import.meta.url).href,
     name: "Leave-in Definição",
     cat: "Finalização",
     desc: "Define ondas e reduz o frizz sem pesar.",
@@ -179,6 +244,7 @@ export const PRODUCTS = [
   },
   {
     id: 4,
+    image: new URL("../images/oleo-brilho-seda.webp", import.meta.url).href,
     name: "Óleo Brilho Seda",
     cat: "Finalização",
     desc: "Toque final com brilho e proteção térmica.",
@@ -188,6 +254,7 @@ export const PRODUCTS = [
   },
   {
     id: 5,
+    image: new URL("../images/condicionador.webp", import.meta.url).href,
     name: "Condicionador Nutri",
     cat: "Limpeza",
     desc: "Desembaraça e sela as cutículas após o shampoo.",
@@ -197,6 +264,7 @@ export const PRODUCTS = [
   },
   {
     id: 6,
+    image: new URL("../images/protetor-termico.webp", import.meta.url).href,
     name: "Protetor Térmico",
     cat: "Proteção",
     desc: "Barreira contra calor de até 230°C.",

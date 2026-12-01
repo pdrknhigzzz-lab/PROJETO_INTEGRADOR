@@ -10,6 +10,7 @@ const NAV = [
   ["cuidados", "Cuidados"],
   ["profissionais", "Para profissionais"],
   ["sobre", "Sobre"],
+  ["contato", "Contato"],
 ]
 export function Header({ route, dark }) {
   const open = pageValue("open", false)
@@ -32,7 +33,7 @@ export function Header({ route, dark }) {
             ([
               id,
               l,
-            ]) => html`<button${attr("data-key", id)}${attr("onClick", () => nav(id))}${attr("class", cx("rounded-full px-3.5 py-2 text-[14px] transition", route === id ? (dark ? "bg-white/10 text-white" : "bg-ink/6 text-ink") : dark ? "text-white/65 hover:text-white" : "text-ink/60 hover:text-ink"))}>
+            ]) => html`<button${attr("data-key", id)}${attr("aria-current", route === id ? "page" : null)}${attr("onClick", () => nav(id))}${attr("class", cx("rounded-full px-3.5 py-2 text-[14px] transition", route === id ? (dark ? "bg-white/10 text-white" : "bg-ink/6 text-ink") : dark ? "text-white/65 hover:text-white" : "text-ink/60 hover:text-ink"))}>
               ${l}
             </button>`,
           )}
@@ -41,7 +42,7 @@ export function Header({ route, dark }) {
           ${
             user
               ? html`<div class="relative">
-              <button${attr("onClick", () => setMenu(!menu))} aria-label="Conta" class="flex items-center gap-2 rounded-full p-1 pr-3 hover:bg-ink/5">
+              <button${attr("onClick", () => setMenu(!menu))} aria-label="Conta"${attr("aria-expanded",menu)} class="flex items-center gap-2 rounded-full p-1 pr-3 hover:bg-ink/5">
                 ${Avatar({ name: user.name, size: 34 })}
                 <span class="hidden text-sm font-medium sm:block">${user.name}</span>
               </button>
@@ -59,10 +60,10 @@ export function Header({ route, dark }) {
             </div>`
               : html`
               <button${attr("onClick", () => nav("entrar"))}${attr("class", cx("hidden rounded-full px-4 py-2 text-sm font-medium sm:block", dark ? "text-white/80 hover:text-white" : "text-ink/75 hover:text-ink"))}>Entrar</button>
-              ${Button({ size: "sm", onClick: () => nav("simulador"), className: "hidden sm:inline-flex", children: html`Experimentar agora` })}
+              ${Button({ size: "sm", onClick: () => nav("simulador"), className: "header-contact", children: html`Experimentar agora` })}
             `
           }
-          <button${attr("class", cx("grid size-10 place-items-center rounded-full lg:hidden", dark ? "hover:bg-white/10" : "hover:bg-ink/5"))} aria-label="Menu"${attr("onClick", () => setOpen(!open))}>
+          <button${attr("class", cx("grid size-10 place-items-center rounded-full lg:hidden", dark ? "hover:bg-white/10" : "hover:bg-ink/5"))} aria-label="Menu"${attr("aria-expanded",open)}${attr("onClick", () => setOpen(!open))}>
             ${open ? X({ size: 20 }) : Menu({ size: 20 })}
           </button>
         </div>
@@ -70,7 +71,7 @@ export function Header({ route, dark }) {
       ${
         open &&
         html`<div${attr("class", cx("border-t px-5 pb-6 pt-3 lg:hidden", dark ? "border-white/8 bg-ink" : "border-ink/8 bg-white"))}>
-          ${NAV.map(([id, l]) => html`<button${attr("data-key", id)}${attr("onClick", () => nav(id))} class="block w-full border-b border-current/10 py-3.5 text-left font-display text-xl font-medium tracking-tight">${l}</button>`)}
+          ${NAV.map(([id, l]) => html`<button${attr("data-key", id)}${attr("aria-current", route === id ? "page" : null)}${attr("onClick", () => nav(id))} class="block w-full border-b border-current/10 py-3.5 text-left font-display text-xl font-medium tracking-tight">${l}</button>`)}
           <div class="mt-5 flex gap-2">
             ${!user && Button({ variant: dark ? "outline-light" : "outline", className: "flex-1", onClick: () => nav("entrar"), children: html`Entrar` })}
             ${Button({ className: "flex-1", onClick: () => nav("simulador"), children: html`Experimentar agora` })}
@@ -94,9 +95,6 @@ export function Footer() {
         <div>
           ${Logo({ tone: "light", size: 26 })}
           <p class="mt-5 max-w-xs font-display text-2xl leading-tight tracking-tight text-white/90">Seu cabelo.<br>Suas possibilidades.</p>
-          <div class="mt-6 flex gap-2">
-            ${["IG", "TT", "YT", "IN"].map((s) => html`<a${attr("data-key", s)} href="#/contato"${attr("aria-label", s)} class="grid size-10 place-items-center rounded-full border border-white/15 font-mono text-xs text-white/70 transition hover:border-lilac hover:text-lilac">${s}</a>`)}
-          </div>
         </div>
         <div>
           <div class="font-mono text-xs uppercase tracking-[0.18em] text-lilac">Navegação</div>
@@ -105,22 +103,12 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <div class="font-mono text-xs uppercase tracking-[0.18em] text-lilac">Novidades</div>
-          <p class="mt-5 text-sm text-white/60">Veja antes. Escolha melhor. Transforme seu estilo.</p>
-          <form class="mt-4 flex gap-2"${attr("onSubmit", (e) => e.preventDefault())}>
-            <input aria-label="E-mail" placeholder="seu@email.com" class="h-11 min-w-0 flex-1 rounded-full border border-white/15 bg-white/5 px-4 text-sm outline-none placeholder:text-white/35 focus:border-lilac">
-            ${Button({ size: "md", children: html`Assinar` })}
-          </form>
+          <div class="font-mono text-xs uppercase tracking-[0.18em] text-lilac">Meu estúdio</div>
+          <div class="footer-studio"><a href="#/rosto">Perfil capilar</a><a href="#/comparar">Comparar visuais</a><a href="#/visuais">Visuais salvos</a></div>
         </div>
       </div>
       <div class="border-t border-white/10">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-sm text-white/45 md:px-8">
-          <span>© 2026 Hairstyle Tecnologia Capilar Ltda.</span>
-          <div class="flex gap-6">
-            <a href="#/contato" class="hover:text-white">Política de privacidade</a>
-            <a href="#/contato" class="hover:text-white">Termos de uso</a>
-          </div>
-        </div>
+        <div class="mx-auto max-w-7xl px-5 py-6 text-sm text-white/65 md:px-8">Hairstyle · Projeto Integrador</div>
       </div>
     </footer>`
 }

@@ -144,3 +144,8 @@
 *.stl                filter=lfs diff=lfs merge=lfs -text
 *.nc                 filter=lfs diff=lfs merge=lfs -text
 *.mat                filter=lfs diff=lfs merge=lfs -text
+
+# Small, deployment-ready studio images can be served directly from Git.
+site/assets/images/simulator/*.webp -filter -diff -merge -text
+site/assets/images/consulta-capilar.webp -filter -diff -merge -text
+site/assets/images/salao.webp -filter -diff -merge -text

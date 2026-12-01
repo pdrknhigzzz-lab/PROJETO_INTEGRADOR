@@ -1,7 +1,7 @@
 import { html, attr } from "../lib/dom.js"
 import { pageValue, pageSetter } from "../lib/store.js"
 import { Check, Bookmark } from "../lib/icons.js"
-import { Head3D } from "../components/Head3D.js"
+import { CutPhoto, HairSketch } from "../components/HairPreview.js"
 import { Badge, Button, Chip, Modal, cx } from "../components/ui.js"
 import {
   COLORS,
@@ -19,14 +19,18 @@ export default function Compare() {
   const setChosen = pageSetter("chosen")
   const saved = pageValue("saved", false)
   const setSaved = pageSetter("saved")
-  const yaw = pageValue("yaw", -25)
-  const setYaw = pageSetter("yaw")
-  const upd = (i, p) =>
-    setCompare(
-      i === 0
-        ? [{ ...compare[0], ...p }, compare[1]]
-        : [compare[0], { ...compare[1], ...p }],
+  const durable = pageValue("durable", true)
+  const setDurable = pageSetter("durable")
+  const view = pageValue("view", "foto")
+  const setView = pageSetter("view")
+  const upd = (i, patch) => {
+    const next = compare.map((hair, index) =>
+      i === index ? { ...hair, ...patch } : hair,
     )
+    setCompare(next)
+    setView(patch.cut ? "foto" : "esboco")
+    if (chosen === i) setHair(next[i])
+  }
   const choose = (i) => {
     setChosen(i)
     setHair(compare[i])
@@ -35,19 +39,21 @@ export default function Compare() {
       <div class="flex flex-wrap items-end justify-between gap-5">
         <div>
           ${Badge({ children: html`Comparação` })}
-          <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] md:text-6xl">Veja antes. Escolha melhor.</h1>
+          <h1 class="mt-4 font-display text-4xl font-semibold tracking-[-0.035em] md:text-6xl">Compare dois visuais.</h1>
         </div>
-        ${Button({ variant: "outline", onClick: () => setYaw(yaw + 90), children: html`Girar os dois modelos` })}
+        ${Button({ variant: "outline", onClick: () => setView(view === "foto" ? "esboco" : "foto"), children: view === "foto" ? "Ver esboços 2D" : "Ver fotos dos cortes" })}
       </div>
 
       <div class="relative mt-10 grid gap-4 md:grid-cols-2">
         ${[0, 1].map((i) => {
           const h = compare[i]
           return html`<section${attr("data-key", i)}${attr("class", cx("overflow-hidden rounded-[2rem] border-2 transition", chosen === i ? "border-violet" : "border-transparent"))}>
-              <div class="relative h-[420px] bg-ink md:h-[500px]">
-                <div class="absolute inset-0 grain-grid opacity-60"></div>
-                <div class="absolute left-1/2 top-1/2 size-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/25 blur-[100px]"></div>
-                ${Head3D({ hair: h, yaw: yaw, onYaw: setYaw, className: "absolute inset-0" })}
+              <div class="compare-preview">
+                ${
+                  view === "foto"
+                    ? CutPhoto({ cut: h.cut, eager: true })
+                    : HairSketch({ hair: h, id: "compare-" + i })
+                }
                 <div class="absolute left-5 top-5 flex items-center gap-2">
                   ${Badge({ tone: "light", children: html`Visual 0${i + 1}` })}
                   ${chosen === i && Badge({ children: html`${Check({ size: 12 })}Escolhido` })}
@@ -74,7 +80,7 @@ export default function Compare() {
                   </div>
                 `,
                 })}
-                ${Row({ label: "Comprimento", children: html`<input type="range"${attr("min", 0)}${attr("max", 4)}${attr("value", h.length)}${attr("onChange", (e) => upd(i, { length: +e.target.value }))} class="w-full accent-violet" aria-label="Comprimento">` })}
+                ${Row({ label: "Comprimento", children: html`<input type="range"${attr("min", 0)}${attr("max", LENGTHS.length - 1)}${attr("value", h.length)}${attr("onChange", (e) => upd(i, { length: +e.target.value }))} class="w-full accent-violet" aria-label="Comprimento">` })}
                 ${Row({ label: "Textura", children: html`${TEXTURES.map((t) => Chip({ selected: h.texture === t.id, onClick: () => upd(i, { texture: t.id }), children: html`${t.name}` }))}` })}
                 ${Button({ className: "w-full", variant: chosen === i ? "dark" : "primary", onClick: () => choose(i), children: html`Escolher este visual` })}
               </div>
@@ -89,8 +95,11 @@ export default function Compare() {
           variant: "dark",
           icon: Bookmark({ size: 18 }),
           onClick: () => {
-            saveLook(
-              `Comparação: ${cutName(compare[0].cut)} × ${cutName(compare[1].cut)}`,
+            setDurable(
+              saveLook(
+                `Comparação: ${cutName(compare[0].cut)} × ${cutName(compare[1].cut)}`,
+                compare,
+              ),
             )
             setSaved(true)
           },
@@ -103,8 +112,12 @@ export default function Compare() {
         onClose: () => setSaved(false),
         title: "Compara\u00E7\u00E3o salva",
         children: html`
-        <p class="text-ink/60">Você pode rever os dois visuais no seu perfil quando quiser.</p>
-        ${Button({ className: "mt-6 w-full", onClick: () => go("perfil"), children: html`Ir para meu perfil` })}
+        <p class="text-ink/60">${
+          durable
+            ? "Os dois visuais estão em Visuais salvos neste navegador."
+            : "A comparação está disponível até fechar ou atualizar esta página."
+        }</p>
+        ${Button({ className: "mt-6 w-full", onClick: () => go("visuais"), children: html`Ver visuais salvos` })}
       `,
       })}
     </div>`

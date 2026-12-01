@@ -9,7 +9,7 @@ import {
   Pause,
   Play,
 } from "../lib/icons.js"
-import { HeadThumb } from "./Head3D.js"
+import { CutPhoto } from "./HairPreview.js"
 export const cx = (...a) => a.filter(Boolean).join(" ")
 /* ---------- Logo ---------- */
 export function Logo({ tone = "dark", size = 22 }) {
@@ -81,7 +81,7 @@ export function Field({ label, hint, icon, error, textarea, ...p }) {
 }
 /* ---------- Chips, badges, tabs ---------- */
 export function Chip({ selected, children, onClick, dark }) {
-  return html`<button${attr("onClick", onClick)}${attr("aria-pressed", selected)}${attr("class", cx("inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm transition", selected ? "border-violet bg-violet text-white" : dark ? "border-white/15 text-white/75 hover:border-white/40" : "border-ink/12 bg-white text-ink/75 hover:border-ink/35"))}>
+  return html`<button type="button"${attr("onClick", onClick)}${attr("aria-pressed", selected)}${attr("class", cx("inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-sm transition", selected ? "border-violet bg-violet text-white" : dark ? "border-white/15 text-white/75 hover:border-white/40" : "border-ink/12 bg-white text-ink/75 hover:border-ink/35"))}>
       ${selected && Check({ size: 14 })}
       ${children}
     </button>`
@@ -105,7 +105,7 @@ export function Tabs({
   return html`<div role="tablist"${attr("class", cx("flex gap-1 overflow-x-auto", variant === "underline" ? "border-b border-ink/10" : "rounded-full bg-ink/5 p-1", className))}>
       ${items.map((i) => {
         const on = i.id === value
-        return html`<button${attr("data-key", i.id)} role="tab"${attr("aria-selected", on)}${attr("onClick", () => onChange(i.id))}${attr("class", cx("flex shrink-0 items-center gap-2 text-sm font-medium transition", variant === "underline" ? cx("-mb-px border-b-2 px-4 py-3", on ? "border-violet text-ink" : "border-transparent text-ink/50 hover:text-ink") : cx("rounded-full px-4 py-2", on ? "bg-white text-ink shadow-sm" : "text-ink/55 hover:text-ink")))}>
+        return html`<button${attr("data-key", i.id)} role="tab"${attr("tabindex", on ? 0 : -1)}${attr("aria-selected", on)}${attr("onClick", () => onChange(i.id))}${attr("class", cx("flex shrink-0 items-center gap-2 text-sm font-medium transition", variant === "underline" ? cx("-mb-px border-b-2 px-4 py-3", on ? "border-violet text-ink" : "border-transparent text-ink/50 hover:text-ink") : cx("rounded-full px-4 py-2", on ? "bg-white text-ink shadow-sm" : "text-ink/55 hover:text-ink")))}>
             ${i.icon}
             ${i.label}
           </button>`
@@ -122,21 +122,15 @@ export function CutCard({
   desc,
   selected,
   onClick,
-  yaw,
   image,
   imageAlt,
 }) {
-  return html`<button${attr("onClick", onClick)}${attr("aria-pressed", selected)}${attr("class", cx("group relative overflow-hidden rounded-2xl border text-left transition", selected ? "border-violet ring-4 ring-violet/15" : "border-ink/10 hover:border-ink/30"))}>
+  return html`<button type="button"${attr("onClick", onClick)}${attr("aria-pressed", selected)}${attr("class", cx("group relative overflow-hidden rounded-2xl border text-left transition", selected ? "border-violet ring-4 ring-violet/15" : "border-ink/10 hover:border-ink/30"))}>
       <div class="aspect-[5/6] bg-gradient-to-b from-lilac-soft/70 to-mist">
         ${
           image
             ? html`<img${attr("src", image)}${attr("alt", imageAlt ?? title)} width="1254" height="1254" loading="lazy" decoding="async" class="h-full w-full object-contain transition group-hover:scale-105">`
-            : HeadThumb({
-                hair: hair,
-                yaw: yaw,
-                className:
-                  "h-full w-full object-contain transition group-hover:scale-105",
-              })
+            : CutPhoto({cut:hair.cut,className:"h-full w-full object-cover"})
         }
       </div>
       <div class="flex items-center justify-between px-3 py-2.5">

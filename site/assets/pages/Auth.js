@@ -7,18 +7,9 @@ import {
   ShieldCheck,
   Check,
 } from "../lib/icons.js"
-import { Head3D } from "../components/Head3D.js"
 import { Button, Field, Logo } from "../components/ui.js"
 import { go, appState, pageValue, pageSetter } from "../lib/store.js"
-const loginImage = new URL("../images/pag-entrar.png", import.meta.url).href
-const H = {
-  cut: "longo",
-  length: 3,
-  color: "#8a4dff",
-  texture: "cacheado",
-  style: "natural",
-  face: "oval",
-}
+const loginImage = new URL("../images/salao.webp", import.meta.url).href
 export default function Auth({ mode }) {
   const { login } = appState()
   const recoveryEmail = pageValue("recoveryEmail", "")
@@ -49,7 +40,7 @@ export default function Auth({ mode }) {
       return
     }
     const name = form.elements.namedItem("name")?.value.trim().split(/\s+/)[0]
-    login(name || "Marina", email)
+    login(name || email.split("@")[0], email)
     go("dashboard")
   }
   return html`<div class="grid min-h-[calc(100vh-68px)] lg:grid-cols-2">
@@ -60,7 +51,7 @@ export default function Auth({ mode }) {
           <h1 class="mt-8 font-display text-4xl font-semibold leading-none tracking-[-0.035em]">
             ${
               mode === "entrar"
-                ? "Bem-vinda de volta."
+                ? "Entre na sua conta."
                 : mode === "cadastro"
                   ? "Crie sua conta."
                   : sent
@@ -83,10 +74,10 @@ export default function Auth({ mode }) {
           ${
             !sent &&
             html`<div class="mt-8 space-y-4">
-              ${mode === "cadastro" && Field({ label: "Nome", name: "name", icon: User({}), placeholder: "Como devemos te chamar?", required: true })}
-              ${Field({ label: "E-mail", name: "email", type: "email", icon: Mail({}), placeholder: "voce@email.com", required: true })}
-              ${mode !== "recuperar" && Field({ label: "Senha", name: "password", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: mode === "cadastro" ? checkPasswords : undefined, required: true, minLength: 6, hint: mode === "cadastro" ? "Mínimo de 6 caracteres." : undefined })}
-              ${mode === "cadastro" && Field({ label: "Confirmar senha", name: "confirm", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: checkPasswords, required: true, "aria-invalid": mismatch, error: mismatch ? "As senhas não coincidem." : undefined })}
+              ${mode === "cadastro" && Field({ label: "Nome", name: "name", autocomplete: "name", icon: User({}), placeholder: "Como devemos te chamar?", required: true })}
+              ${Field({ label: "E-mail", name: "email", autocomplete: "email", type: "email", icon: Mail({}), placeholder: "voce@email.com", required: true })}
+              ${mode !== "recuperar" && Field({ label: "Senha", name: "password", autocomplete: mode === "cadastro" ? "new-password" : "current-password", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: mode === "cadastro" ? checkPasswords : undefined, required: true, minLength: 6, hint: mode === "cadastro" ? "Mínimo de 6 caracteres." : undefined })}
+              ${mode === "cadastro" && Field({ label: "Confirmar senha", name: "confirm", autocomplete: "new-password", type: "password", icon: Lock({}), placeholder: "••••••••", onChange: checkPasswords, required: true, "aria-invalid": mismatch, error: mismatch ? "As senhas não coincidem." : undefined })}
             </div>`
           }
 
@@ -128,14 +119,8 @@ export default function Auth({ mode }) {
       </div>
 
       <div class="relative hidden overflow-hidden bg-ink lg:block">
-        ${
-          mode === "entrar"
-            ? html`<img${attr("src", loginImage)} alt="Mulher com cabelo cacheado e homem com corte curto em um salão com iluminação roxa" width="1122" height="1402" decoding="async" class="absolute inset-0 h-full w-full"${attr("style", { objectFit: "cover" })}>
-              <div class="absolute inset-0"${attr("style", { background: "linear-gradient(to top, rgba(17, 17, 17, 0.95), rgba(17, 17, 17, 0.5) 25%, transparent 55%)" })}></div>`
-            : html`<div class="absolute inset-0 grain-grid opacity-70"></div>
-              <div class="absolute left-1/2 top-1/2 size-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-violet/35 blur-[120px]"></div>
-              ${Head3D({ hair: H, yaw: -20, autoRotate: true, className: "absolute inset-x-0 top-8 bottom-40" })}`
-        }
+        <img${attr("src",loginImage)} alt="" width="1000" height="1250" decoding="async" class="auth-photo">
+        <div class="auth-shade"></div>
         <div class="absolute inset-x-12 bottom-12 text-white">
           <p class="font-display text-3xl font-semibold leading-tight tracking-tight">Teste antes de transformar.</p>
           <ul class="mt-5 space-y-2 text-sm text-white/65">

@@ -12,13 +12,6 @@ import {
 } from "../components/ui.js"
 import { PRODUCTS, TEXTURES } from "../lib/data.js"
 import { go, appState } from "../lib/store.js"
-const PRODUCT_IMAGES = {
-  1: new URL("../images/shampoo.webp", import.meta.url).href,
-  3: new URL("../images/leave-in.webp", import.meta.url).href,
-  4: new URL("../images/oleo-brilho-seda.webp", import.meta.url).href,
-  5: new URL("../images/condicionador.webp", import.meta.url).href,
-  6: new URL("../images/protetor-termico.webp", import.meta.url).href,
-}
 const ROUTINE = [
   {
     d: "Seg",
@@ -64,7 +57,7 @@ export default function Care() {
         <div class="mx-auto max-w-7xl px-5 py-16 md:px-8 md:py-24">
           ${Eyebrow({ children: html`Cuidados capilares` })}
           <h1 class="mt-4 max-w-3xl font-display text-4xl font-semibold leading-[1.02] tracking-[-0.035em] md:text-6xl">Seu cabelo também precisa de cuidados.</h1>
-          <p class="mt-5 max-w-xl text-lg text-ink/60">Informe o tipo do seu cabelo e encontre produtos e rotinas relacionados às suas características.</p>
+          <p class="mt-5 max-w-xl text-lg text-ink/60">Conheça práticas e produtos que podem fazer parte de uma rotina de cuidados capilares.</p>
 
           <div class="mt-12 grid gap-5 lg:grid-cols-[1fr_1.4fr]">
             ${Card({
@@ -93,7 +86,7 @@ export default function Care() {
                     r,
                   ) => html`<div${attr("data-key", r.d)} class="flex items-center gap-4 py-3.5">
                     <span class="w-10 font-mono text-xs uppercase text-ink/40">${r.d}</span>
-                    <span class="grid size-10 place-items-center rounded-xl bg-lilac-soft text-violet"><r.i${attr("size", 18)}></r.i></span>
+                    <span class="grid size-10 place-items-center rounded-xl bg-lilac-soft text-violet">${r.i({size:18})}</span>
                     <div><div class="text-[15px] font-medium">${r.t}</div><div class="text-sm text-ink/55">${r.n}</div></div>
                   </div>`,
                 )}
@@ -108,12 +101,12 @@ export default function Care() {
         <div class="flex flex-wrap items-end justify-between gap-5">
           <div>
             ${Eyebrow({ children: html`Produtos recomendados` })}
-            <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] md:text-4xl">Selecionados para cabelo ${t.name.toLowerCase()}</h2>
+            <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.03em] md:text-4xl">Produtos por etapa da rotina</h2>
           </div>
           ${Tabs({ variant: "pill", value: f, onChange: setF, items: cats.map((c) => ({ id: c, label: c })) })}
         </div>
         <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          ${list.map((p) => ProductCard({ p: { ...p, image: PRODUCT_IMAGES[p.id] ?? p.image }, fillImage: true }))}
+          ${list.map((p) => ProductCard({ p, fillImage: true }))}
         </div>
 
         <div class="mt-24">
@@ -128,7 +121,7 @@ export default function Care() {
                 </div>`
             })}
           </div>
-          <div class="mt-10 flex justify-center">${Button({ onClick: () => go("simulador"), children: html`Testar um novo visual` })}</div>
+          <div class="mt-10 flex justify-center">${Button({ onClick: () => go("estilos"), children: html`Explorar estilos` })}</div>
         </div>
       </div>
     </div>`

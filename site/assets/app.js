@@ -1,4 +1,4 @@
-import { html, renderInto, resetActions, runAction } from "./lib/dom.js"
+import { html, attr, renderInto, resetActions, runAction } from "./lib/dom.js"
 import { resetPage } from "./lib/store.js"
 import { Footer, Header } from "./components/Shell.js"
 import Landing from "./pages/Landing.js"
@@ -8,11 +8,12 @@ import Explore from "./pages/Explore.js"
 import Care from "./pages/Care.js"
 import Profile from "./pages/Profile.js"
 import Auth from "./pages/Auth.js"
+import Dashboard from "./pages/Dashboard.js"
+import System from "./pages/System.js"
+import Looks from "./pages/Looks.js"
 import Pro from "./pages/Pro.js"
 import Contact from "./pages/Contact.js"
-import Dashboard from "./pages/Dashboard.js"
 import Compare from "./pages/Compare.js"
-import System from "./pages/System.js"
 import About from "./pages/About.js"
 
 const root = document.getElementById("root")
@@ -22,18 +23,37 @@ const pages = {
   rosto: Face,
   estilos: Explore,
   cuidados: Care,
+  visuais: Looks,
   perfil: Profile,
   entrar: () => Auth({ mode: "entrar" }),
   cadastro: () => Auth({ mode: "cadastro" }),
   recuperar: () => Auth({ mode: "recuperar" }),
+  dashboard: Dashboard,
+  sistema: System,
   profissionais: Pro,
   contato: Contact,
-  dashboard: Dashboard,
   comparar: Compare,
-  sistema: System,
   sobre: About,
 }
-const fullscreen = new Set(["simulador", "entrar", "cadastro", "recuperar"])
+
+const titles = {
+  inicio: "Início",
+  simulador: "Simulador 2D",
+  rosto: "Perfil capilar",
+  estilos: "Catálogo de estilos",
+  perfil: "Meu perfil",
+  entrar: "Entrar",
+  cadastro: "Cadastro",
+  recuperar: "Recuperar senha",
+  dashboard: "Painel",
+  sistema: "Sistema de design",
+  cuidados: "Cuidados",
+  visuais: "Visuais salvos",
+  profissionais: "Para profissionais",
+  contato: "Contato",
+  comparar: "Comparar visuais",
+  sobre: "Sobre",
+}
 let currentRoute
 let modalTrigger
 
@@ -42,12 +62,15 @@ function render() {
     window.location.hash.replace(/^#\/?/, "").split("?")[0] ||
     root.dataset.initialPage
   const route = Object.hasOwn(pages, requested) ? requested : "inicio"
-  const changed = currentRoute !== route
+  const locationKey = location.hash || route
+  const changed = currentRoute !== locationKey
+  const initial = currentRoute === undefined
   const previousDialog = root.querySelector("[role=dialog]")
   const previousFocus = document.activeElement
   if (changed) {
     resetPage()
-    currentRoute = route
+    currentRoute = locationKey
+    document.title = titles[route] + " · Hairstyle"
   }
 
   resetActions()
@@ -55,14 +78,19 @@ function render() {
     root,
     html`
     <div class="min-h-screen bg-white">
+      <button class="skip-content"${attr("onClick", () => root.querySelector("main")?.focus())}>Pular para o conteúdo</button>
       ${Header({ route, dark: route === "inicio" || route === "profissionais" })}
-      <main>${pages[route]()}</main>
-      ${!fullscreen.has(route) && Footer()}
+      <main tabindex="-1">${pages[route]()}</main>
+      ${!["simulador", "entrar", "cadastro", "recuperar"].includes(route) && Footer()}
     </div>
   `,
     changed,
   )
 
+  if (changed && !initial) {
+    window.scrollTo({ top: 0, behavior: "instant" })
+    root.querySelector("main")?.focus({ preventScroll: true })
+  }
   const dialog = root.querySelector("[role=dialog]")
   if (dialog && (!previousDialog || !dialog.contains(document.activeElement))) {
     if (!previousDialog) modalTrigger = previousFocus
@@ -74,7 +102,6 @@ function render() {
       modalTrigger.focus({ preventScroll: true })
     modalTrigger = null
   }
-
 }
 
 for (const type of ["click", "input", "submit"]) {
@@ -85,6 +112,25 @@ for (const type of ["click", "input", "submit"]) {
 }
 
 document.addEventListener("keydown", (event) => {
+  const activeTab = event.target.closest('[role="tab"]')
+  if (
+    activeTab &&
+    ["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)
+  ) {
+    const tabs = [...activeTab.parentElement.querySelectorAll('[role="tab"]')]
+    const index = tabs.indexOf(activeTab)
+    const next =
+      event.key === "Home"
+        ? 0
+        : event.key === "End"
+          ? tabs.length - 1
+          : (index + (event.key === "ArrowLeft" ? -1 : 1) + tabs.length) %
+            tabs.length
+    event.preventDefault()
+    tabs[next].click()
+    tabs[next].focus()
+    return
+  }
   const dialog = root.querySelector("[role=dialog]")
   if (!dialog) return
   if (event.key === "Escape" && runAction(dialog, "close")) {

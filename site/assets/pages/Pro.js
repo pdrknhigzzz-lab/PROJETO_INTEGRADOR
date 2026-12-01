@@ -17,32 +17,9 @@ const STAGE_IMAGES = [
   new URL("../images/pag-para-profissionais-card3.webp", import.meta.url).href,
 ]
 const FEATS = [
-  [
-    BadgeCheck,
-    "Criar perfil profissional",
-    "Apresente seu trabalho, especialidades e agenda.",
-  ],
-  [
-    Scissors,
-    "Apresentar cortes",
-    "Mostre opções no modelo 3D durante o atendimento.",
-  ],
-  [
-    Palette,
-    "Testar cores",
-    "Simule coloração antes de misturar a primeira mecha.",
-  ],
-  [
-    Box,
-    "Utilizar modelos 3D",
-    "Gire, amplie e analise cada ângulo com o cliente.",
-  ],
-  [Save, "Salvar resultados", "Guarde o visual aprovado na ficha do cliente."],
-  [
-    Share2,
-    "Compartilhar o visual",
-    "Envie o resultado escolhido para o cliente.",
-  ],
+  [Scissors, "Apresentar cortes", "Mostre as fotos de referência e converse sobre o acabamento desejado."],
+  [Palette, "Experimentar cores", "Explore a paleta de tons naturais e a cor personalizada no esboço 2D."],
+  [Save, "Guardar referências", "Salve a combinação escolhida para consultar neste navegador."],
 ]
 export default function Pro() {
   return html`<div>
@@ -53,7 +30,7 @@ export default function Pro() {
           ${Badge({ tone: "light", children: html`${Users({ size: 12 })}Cabeleireiros · Barbeiros · Salões · Escolas` })}
           <h1 class="mt-6 max-w-4xl font-display text-[clamp(2.6rem,6vw,5rem)] font-semibold leading-[0.98] tracking-[-0.04em]">Uma nova forma de apresentar possibilidades aos seus clientes.</h1>
           <p class="mt-6 max-w-xl text-lg text-white/65">Alinhe expectativas antes da tesoura. A Hairstyle transforma a conversa no balcão em uma decisão visual.</p>
-          ${Button({ size: "lg", className: "mt-9", iconRight: ArrowRight({ size: 18 }), onClick: () => go("contato"), children: html`Conhecer a plataforma profissional` })}
+          ${Button({ size: "lg", className: "mt-9", iconRight: ArrowRight({ size: 18 }), onClick: () => go("simulador"), children: html`Abrir simulador` })}
         </div>
       </section>
 
@@ -73,7 +50,7 @@ export default function Pro() {
           ${Stage({
             n: "02",
             t: "Hairstyle visualiza",
-            d: "Modelo 3D com as caracter\u00EDsticas reais do cliente.",
+            d: "Fotos e esboços para comparar as opções.",
             hl: true,
             image: STAGE_IMAGES[1],
             imageAlt:
@@ -104,7 +81,7 @@ export default function Pro() {
                 </div>`
             })}
           </div>
-          <div class="mt-12 flex justify-center">${Button({ size: "lg", onClick: () => go("contato"), children: html`Conhecer a plataforma profissional` })}</div>
+          <div class="mt-12 flex justify-center">${Button({ size: "lg", onClick: () => go("simulador"), children: html`Abrir simulador` })}</div>
         </div>
       </section>
     </div>`
